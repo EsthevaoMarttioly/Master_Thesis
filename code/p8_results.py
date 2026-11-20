@@ -35,7 +35,7 @@ COLORS = {
     'I'     : COL4,        # Informal Employment
     'U'     : COL2,        # Unemployed
     'full'  : COL1,        # Full Channel
-    'benef' : COL4,        # Benefit Channel
+    'benef': COL4,         # Benefit Channel
 }
 
 LABELS = {
@@ -44,6 +44,8 @@ LABELS = {
     'C'    : 'Consumption $C$',
     'N_F'  : 'Formal Labor Offer $N_F$',
     'N_I'  : 'Informal Labor Offer $N_I$',
+    'h_F'  : 'Formal Hours $h_F$',
+    'h_I'  : 'Informal Hours $h_I$',
     'F'    : 'Formal Share $\\alpha_F$',
     'I'    : 'Informal Share $\\alpha_I$',
     'U'    : 'Unemployment $\\alpha_U$',
@@ -73,8 +75,8 @@ LABELS = {
     'Tr / y_F'         : r'$T/y^F$',
 }
 
-CHANNEL = {'benef': 'Benefit Channel', 'full': 'Full Channel',
-           'realloc': 'Reallocation Channel', 'compl': 'Total Compliance'}
+CHANNEL = {'benef': 'Benefit', 'full': 'Total', 'labor': 'Labor', 'direct': 'Direct',
+           'realloc': 'Reallocation', 'compl': 'Total Compliance'}
 
 SHORT = {'Informal Share': r'$\alpha_I$', 'Unemployed Share': r'$\alpha_U$',
          'xi': r'$w_I/w_F$', 'HtM': 'HtM', 'Wealth Gini': 'Gini'}
@@ -526,8 +528,8 @@ def plot_bf_comparison(ss, ss_nobf, n_q=5, savepath=None):
 # ---------------------------------------------------------------------------
 T_plot = 20
 irf_vars = ('C', 'Y', 'Y_I', 'I', 'BF', 'r', 'pi', 'w')
-tax_vars = ('C', 'Y', 'Y_I', 'r', 'BF', 'pi', 'w', 'B')
-SAME_Y   = ('C', 'Y', 'Y_I')
+tax_vars = ('C', 'Y', 'Y_I', 'B', 'BF', 'r', 'pi', 'w')
+SAME_Y   = ('C', 'Y', 'Y_I', 'I', 'BF')       # same scale
 
 def _irf_panels(variables, T_plot, draw, legend_ax=0, fig_legend=None,
                 suptitle=None, xtick=None, titles=None, savepath=None):
@@ -549,10 +551,12 @@ def _irf_panels(variables, T_plot, draw, legend_ax=0, fig_legend=None,
               title=titles.get(v, LABELS.get(v, v)), xlim=T_plot)
         if xtick:
             ax.xaxis.set_major_locator(mticker.MultipleLocator(xtick))
-    share = [ax for ax, v in zip(axes, variables) if v in SAME_Y]    # same y-range, to compare them
+    share = [ax for ax, v in zip(axes, variables) if v in SAME_Y]    # same scale (span), not same limits
     if len(share) > 1:
-        lo, hi = min(a.get_ylim()[0] for a in share), max(a.get_ylim()[1] for a in share)
-        for a in share: a.set_ylim(lo, hi)
+        span = max(np.ptp(a.get_ylim()) for a in share)
+        for a in share:
+            mid = np.mean(a.get_ylim())
+            a.set_ylim(mid - span / 2, mid + span / 2)
     for ax in axes[n:]:
         ax.set_visible(False)
     if legend_ax is not None: axes[legend_ax].legend(frameon=False)
@@ -583,7 +587,7 @@ def plot_impc(G_hh, h_ant=4, T_plot=20, key='C', savepath=None):
     _save_or_show(fig, savepath)
 
 
-def plot_irf(irf_dict, variables=irf_vars, title='Monetary Shock (+0.5 p.p)',
+def plot_irf(irf_dict, variables=irf_vars, title='Monetary Shock (+1.0 p.p)',
              shock=None, T_plot=T_plot, savepath=None, style=None, fig_legend=None):
     # One line per economy in `irf_dict`, one panel per variable. `style`: {label: (color, ls)}.
     if shock is not None:
@@ -595,27 +599,28 @@ def plot_irf(irf_dict, variables=irf_vars, title='Monetary Shock (+0.5 p.p)',
             col, ls = style[label] if style else (CYCLE[i % len(CYCLE)], LS[i % 4])
             ax.plot(irf[v][:T_plot] * 100, color=col, ls=ls, lw=2.2, label=label)
     _irf_panels(variables, T_plot, draw, legend_ax=None if fig_legend else 0, fig_legend=fig_legend,
-                suptitle=f'GE IRFs: {title}', xtick=5, savepath=savepath)
+                suptitle=rf'GE IRFs: {title}', xtick=5, savepath=savepath)
 
 
 def plot_irf_decomposition(irf_benef, irf_full, irf_compl=None, variables=irf_vars,
-                           title='Monetary Shock (+0.5 p.p)', T_plot=T_plot, savepath=None):
-    # Benefit (Pi frozen) vs Full (Pi moving); shade the reallocation gap.
+                           title='Monetary Shock (+1.0 p.p)', T_plot=T_plot, savepath=None,
+                           labels=(CHANNEL['benef'], CHANNEL['full'], CHANNEL['realloc'])):
+    # Aggregate (Pi frozen) vs Full (Pi moving); shade the reallocation gap.
+    # `labels` renames the lower line, the upper line and the shade for other pairs.
     x = np.arange(T_plot)
     def draw(ax, v):
         ben, full = irf_benef[v][:T_plot] * 100, irf_full[v][:T_plot] * 100
-        ax.plot(x, ben,  color=COLORS['benef'], lw=2.2, label=CHANNEL['benef'])
-        ax.plot(x, full, color=COLORS['full'],  lw=2.2, label=CHANNEL['full'])
-        ax.fill_between(x, ben, full, color=COLORS['full'], alpha=0.15,
-                        label=CHANNEL['realloc'])
+        ax.plot(x, ben,  color=COLORS['benef'], lw=2.2, label=labels[0])
+        ax.plot(x, full, color=COLORS['full'],  lw=2.2, label=labels[1])
+        ax.fill_between(x, ben, full, color=COLORS['full'], alpha=0.15, label=labels[2])
         if irf_compl is not None and v in irf_compl:        # the frictionless means test
             ax.plot(x, irf_compl[v][:T_plot] * 100, color=COL5, lw=2.0, ls=':',
                     label=CHANNEL['compl'])
     _irf_panels(variables, T_plot, draw, suptitle=f'GE IRFs: {title}', savepath=savepath)
 
 
-def plot_irf_financing(irfs, variables=tax_vars,
-                       title='Transfer Shock (+1%)', T_plot=T_plot, savepath=None):
+def plot_irf_financing(irfs, variables=tax_vars, title='Monetary Shock (+1.0 p.p)',
+                       T_plot=T_plot, savepath=None):
     # The same shock under alternative fiscal rules.
     x    = np.arange(T_plot)
     both = [(irf, lab, CYCLE[i % len(CYCLE)], LS[i % 4])
@@ -664,9 +669,8 @@ def _ss_stats(ss):
             '_cal'               : {k: float(ss[k]) for k in cf_keep}}   # what a counterfactual holds
 
 
-def compare_ss(economies, savepath=None, label='tab:counterfactuals'):
-    # Table: one column per steady state in `economies`.
-    SHORT = {'Total Compliance': 'Compliance'}        # Delta header
+def compare_ss(economies, savepath=None, label='tab:ss_nobf'):
+    # Two steady states, in order: Delta = second - first.
     names = list(economies)
     stats = {n: _ss_stats(economies[n]) for n in names}
     ref, cf = stats[names[0]], names[1:]
@@ -680,43 +684,45 @@ def compare_ss(economies, savepath=None, label='tab:counterfactuals'):
     rows += [' & '.join([LABELS['Welfare E[V]']] + ['--'] * len(names)   # a level of V
                         + [_cell(c, delta=True) for c in cev])]       # says nothing
 
-    cols = names + ([rf'$\Delta$ {SHORT.get(n, n)}' for n in cf] if len(cf) > 1 else [r'$\Delta$'])
-    cap = (rf"Steady State: {names[1]} vs.\ {names[0]} (\%)" if len(cf) == 1 else
-           rf"Steady State: {names[0]} and Counterfactuals (\%)")
+    cols = names + [r'$\Delta$']
+    cap  = rf"Steady State: {names[1]} vs.\ {names[0]} (\%)"
     return _tex_table([' & ' + ' & '.join(cols)], rows, cap, label,
                       'l' + 'c' * len(cols), savepath=savepath)
 
 
-def compare_bf_ss(ss_bf, ss_nobf, labels=('No BF', 'With BF'), savepath=None, label='tab:bf_ss'):
-    # Two-economy case: the Tr = 0 counterfactual is the reference, Delta = With BF - No BF.
-    return compare_ss({labels[0]: ss_nobf, labels[1]: ss_bf}, savepath=savepath, label=label)
-
-
-def cumulative_response_table(irf_benef, irf_full, variables=('C', 'Y', 'Y_I'),
-                              horizons=(1, 4, 20, 100), shock='T', savepath=None,
-                              label='tab:cumulative_response'):
-    # Cumulative Response (sum of dX_t up to horizon, %)
+def cumulative_response_table(irf_benef, irf_full, irf_nobf=None, irf_lab=None,
+                              variables=('C', 'Y', 'Y_I'), horizons=(1, 4, 20, 100), shock='i',
+                              savepath=None, label='tab:monetary_cumulative'):
+    # Cumulative Response (sum of dX_t up to horizon, %).
+    # Benefit (Pi frozen), Total (Pi moving), Reallocation (Total - Benefit).
+    # With `irf_nobf` and `irf_lab`, it adds Labor (Informality Effect).
+    if (irf_nobf is None) != (irf_lab is None):
+        raise ValueError('irf_nobf and irf_lab come together')
     if isinstance(variables, str):
         variables = [variables]
+    cum = lambda irf, v: (np.asarray(irf[v]) * 100).cumsum()
 
     rows = []
     for var in variables:
-        cins  = (np.asarray(irf_benef[var]) * 100).cumsum()
-        cfull = (np.asarray(irf_full[var]) * 100).cumsum()
-        blocks = []
+        cb, cf = cum(irf_benef, var), cum(irf_full, var)
+        if irf_lab is not None:
+            cn, lb, lf = cum(irf_nobf, var), cum(irf_lab['benef'], var), cum(irf_lab['full'], var)
+        lab, blocks = LABELS.get(var, var), []
         for h in horizons:
-            i = min(h, len(cfull)) - 1                      # guard h > T
-            blocks.append((h, cins[i], cfull[i], cfull[i] - cins[i]))
+            i = min(h, len(cf)) - 1                         # guard h > T
+            blocks.append((h, cb[i], cf[i], cf[i] - cb[i]) if irf_lab is None else
+                          (h, cn[i], lf[i] - cn[i], cb[i] - lb[i],
+                           (cf[i] - cb[i]) - (lf[i] - lb[i]), cf[i]))
         if rows:
             rows.append('\\midrule')
-        lab = LABELS.get(var, var)
-        rows += [f' {lab if j == 0 else ""} & {h} & {si:.3f} & {sf:.3f} & {sc:.3f}'
-                 for j, (h, si, sf, sc) in enumerate(blocks)]
+        rows += [f' {lab if j == 0 else ""} & ' + ' & '.join([str(b[0])] + [f'{x:.3f}' for x in b[1:]])
+                 for j, b in enumerate(blocks)]
 
-    return _tex_table([f"Variable & Horizon & {CHANNEL['benef'].split()[0]}"
-                       f" & {CHANNEL['full'].split()[0]} & {CHANNEL['realloc'].split()[0]}"], rows,
-                      f'Cumulative Response (\\%), Shock in ${shock}$', label, 'lccccc',
-                      savepath=savepath)
+    names = [CHANNEL[k] for k in (('benef', 'full', 'realloc') if irf_lab is None else
+                                  ('direct', 'labor', 'benef', 'realloc', 'full'))]
+    return _tex_table([' & '.join(['Variable', 'Horizon'] + names)], rows,
+                      f'Cumulative Response (\\%), Shock in ${shock}$', label,
+                      'lc' + 'c' * len(names), savepath=savepath)
 
 
 

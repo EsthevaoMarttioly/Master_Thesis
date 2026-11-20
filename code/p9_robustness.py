@@ -185,22 +185,25 @@ dyn_grid = {'kappa_wI': (calibration['kappa_wI'] / 2, 2 * calibration['kappa_wI'
 dyn_col  = {'kappa_wI': PAL[4], 'kappa_w': PAL[1], 'phi': PAL[3]}
 
 
-def dyn_robustness(build_fn, shock, dZ, grid=dyn_grid, moving=True, path=None, solve=True, **kw):
-    # One IRF per variant, cached, for both the table and the figure.
+def dyn_robustness(build_fn, shock, dZ, grid=dyn_grid, moving=True, path=None, solve=True,
+                   build_nobf=None, **kw):
+    # One IRF per variant, cached, for both the table and the figure. `build_nobf` adds the No-BF economy.
     path = path or dyn_path % ('moving' if moving else 'fixed')
     out  = pickle.load(open(path, 'rb')) if os.path.exists(path) else {}
     if not solve: return out
+    econ = [('', build_fn)] + ([('|nobf', build_nobf)] if build_nobf else [])
 
     for k, v in [(None, None)] + [(k, v) for k, vs in grid.items() for v in vs]:
-        key = 'base' if k is None else f'{k}={v:g}'
-        if out.get(key) is not None: continue      # a failed variant (None) is kept, and retried
-        try:
-            out[key] = build_fn({} if k is None else {k: v})(shock, dZ, split=False, moving=moving, **kw)
-            print(f"  {key:16s} done", flush=True)
-        except (RuntimeError, ValueError) as err:
-            out[key] = None
-            print(f"  {key:16s} failed: {err}", flush=True)
-        with open(path, 'wb') as fobj: pickle.dump(out, fobj)
+        for sfx, build_ in econ:
+            key = ('base' if k is None else f'{k}={v:g}') + sfx
+            if out.get(key) is not None: continue      # a failed variant (None) is kept, and retried
+            try:
+                out[key] = build_({} if k is None else {k: v})(shock, dZ, split=False, moving=moving, **kw)
+                print(f"  {key:22s} done", flush=True)
+            except (RuntimeError, ValueError) as err:
+                out[key] = None
+                print(f"  {key:22s} failed: {err}", flush=True)
+            with open(path, 'wb') as fobj: pickle.dump(out, fobj)
     return out
 
 
@@ -211,6 +214,17 @@ def dyn_rob_table(dyn, grid=dyn_grid, rows=('C', 'Y', 'I', 'w', 'pi', 'BF'),
     return _grid_table(cum, rows, grid, f'Cumulative Response to a {shock} Shock '
                        rf'({horizon} Quarters, \% of SS)', label, d=1, cev=False,
                        rlab=lambda q: rf'$\sum {rob_sym.get(q, q)}$', savepath=savepath)
+
+
+def dyn_gap_table(dyn, grid=dyn_grid, horizons=(4, 8, 20), var='C', savepath=None,
+                  label='tab:dyn_amplification'):
+    # Cumulative response of `var`, BF minus No BF, by variant; negative = BF amplifies the fall.
+    gap = {j: {h: float(np.sum(d[var][:h]) - np.sum(dyn[j + '|nobf'][var][:h])) for h in horizons}
+           for j, d in dyn.items()
+           if not j.endswith('|nobf') and d is not None and dyn.get(j + '|nobf') is not None}
+    return _grid_table(gap, horizons, grid, rf'Cumulative Response of ${var}$, BF minus No BF '
+                       r'(\% of SS)', label, d=2, cev=False, rlab=lambda h: f'{h} quarters',
+                       note=r'Negative values: BF amplifies the response.', savepath=savepath)
 
 
 def plot_dyn_robustness(dyn, grid=dyn_grid, title='Monetary Policy Shock (i): Dynamic Robustness',
@@ -231,5 +245,5 @@ def plot_dyn_robustness(dyn, grid=dyn_grid, title='Monetary Policy Shock (i): Dy
         fig.legend(hs[:-1], [h.get_label() for h in hs[:-1]], ncol=max(len(grid), 2),
                    bbox_to_anchor=(0.5, -0.04), **kw)
 
-    return plot_irf(lines, variables=('C', 'Y', 'Y_I', 'N_I', 'pi', 'r', 'w', 'tau_c'),
+    return plot_irf(lines, variables=('C', 'Y', 'Y_I', 'I', 'pi', 'r', 'w', 'tau_c'),
                     title=title, savepath=savepath, style=style, fig_legend=fig_legend, **kw)

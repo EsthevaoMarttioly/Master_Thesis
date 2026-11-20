@@ -147,28 +147,39 @@ def _assemble(C, A, D, pr, qb, nT, nE, Pi_b, Pi_e):
 # 2. Steady State
 # ---------------------------------------------------------------------------
 def solve_ss(hank_block, calib, flows=None, counterfactual=False, verbose=False, strict=True,
-             damp=0.0, tol=1e-6, stol=1e-4, atol=1e-5, maxit=500, bmaxit=5000, warm=True):
+             damp=0.0, tol=1e-6, stol=1e-4, atol=1e-5, maxit=500, bmaxit=5000, warm=True, cache=None):
     """Solve the Steady-State by iterating the value function and the transition matrix.
     1) Household Solve:       expensive step, slow;
     2) Market Clear:          closed form, invert exactly, very fast;
     3) Asset Market:          calibrates beta_high to A = B + p_e, secant method;
     4) Pi_s and BF:           internally calibrate Pi_s and BF.
 
-    flows           :  dict,      {'FI': value, ...} to be matched; ignored in a counterfactual
+    flows           :  dict,      {'FI': value, ...} to be matched; in a counterfactual, None keeps the offer
+                                  probabilities and a dict recalibrates them to those flows
     counterfactual  :  bool,      True holds the calibrated parameters (offer rates, BF rule, psi, beta,
                                   w_I); hours, B and tau_c adjust, and sector choice reallocates
     strict          :  bool,      False returns the last iterate instead of raising
     damp            :  [0,1],     damp > 0 to avoid cycling (but converges slower)
     tol, stol       :  value,     tolerance for 'Pi' and for the 'BF' rule
-    atol            :  value,     tolerance for 'asset_mkt / B'."""
+    atol            :  value,     tolerance for 'asset_mkt / B'
+    cache           :  path,      .pkl with the converged baseline steady state: reloaded if the inputs match"""
 
     start = time.time()
 
     # Import Grids
+    fixed = {k: float(v) for k, v in calib.items()           # `update` are solved, not inputs
+             if isinstance(v, (int, float, np.number)) and k not in update}
+    if cache and os.path.exists(cache):
+        sv = pickle.load(open(cache, 'rb'))
+        if sv['fixed'] == fixed:
+            ss = SteadyStateDict(sv['c'])
+            ss.update(hank_block.steady_state(sv['c'], options={'household': dict(backward_maxit=bmaxit)}))
+            ss.internals['household']['P'] = sv['P']
+            return ss
+
     c = {**unknowns, **calib}
     c['tau_css'], c['B_ss'] = c['tau_c'], c['B']
-    if counterfactual: flows = None                    # only choices adjust, the offer rates stay
-    else: c['w_I'] = c['w']                            # w_I = w in the SS; a counterfactual keeps it
+    if not counterfactual: c['w_I'] = c['w']           # w_I = w in the SS; a counterfactual keeps it
     nE, nA, nT = c['nE'], c['nA'], c['nT']
 
     e_grid, Pi_e, a_grid, thetaF, probF, thetaI, probI =\
@@ -206,7 +217,7 @@ def solve_ss(hank_block, calib, flows=None, counterfactual=False, verbose=False,
                 # psi, beta and w_I structural; hours, B and tau_c adjust
                 c['h_F'] = float(np.sqrt(c['h_F'] * ss['h_F_hat']))   # half-step, or it cycles
                 c['B'] = c['B_ss'] = 0.5 * c['B'] + 0.5 * float(ss['A'] - ss['p_e'])
-                c['tau_c'] = c['tau_css'] = float(np.clip(       # G fixed, tax residual
+                c['tau_c'] = c['tau_css'] = float(np.clip(            # G fixed, tax residual
                     0.5 * (c['tau_c'] + float(ss['tau_c_hat'])), 0.0, 0.9))
             else:
                 c['G'] = float(ss['G_hat'])                      # G residual at the calibration
@@ -228,7 +239,7 @@ def solve_ss(hank_block, calib, flows=None, counterfactual=False, verbose=False,
             # Calibrate the BF Rule
             dbf = 0.0
             for k, (agg, sh, sgn) in bf_calib.items():
-                if c[k] <= 0: continue               # no-BF counterfactual: nothing to calibrate
+                if c['lambda_BF'] <= 0: continue     # no-BF counterfactual: nothing to calibrate
                 b = (mom_data[agg[:4]] / max(float(ss[agg]) / float(ss[sh]), 1e-12)) ** (sgn / 2)
                 x = float(np.clip(c[k] * b, 1e-4, 1.0))           # probabilities
                 dbf, c[k] = max(dbf, abs(np.log(x / c[k]))), x    # at a bound: the closest fit
@@ -256,6 +267,8 @@ def solve_ss(hank_block, calib, flows=None, counterfactual=False, verbose=False,
             ss = SteadyStateDict(c)
             ss.update(hank_block.steady_state(c, options={'household': dict(backward_maxit=bmaxit)}))
             ss.internals['household']['P'] = P_s
+            if cache:
+                with open(cache, 'wb') as fobj: pickle.dump(dict(fixed=fixed, c=c, P=P_s), fobj)
             tdiff = time.time() - start
             if verbose:
                 print(f"Steady State solved in {tdiff:.1f}s ({tdiff/60:.1f}min),  " +
@@ -280,9 +293,10 @@ def solve_ss(hank_block, calib, flows=None, counterfactual=False, verbose=False,
 # ---- Helpers --------------------------------------------------------------
 PRC = ('w', 'h_F', 'h_I')             # Prices the BF means test is evaluated at
 
-def ar1(size, rho, T, delay=0):
-    # AR(1) shock path, announced `delay` quarters in advance.
-    dZ = size * rho ** np.arange(T)
+def ar1(size, rho, T, delay=0, level=1.0):
+    # AR(1) shock path, announced `delay` quarters in advance. `size` is a share of `level`
+    # (a percent change); level=1 leaves it as a level change.
+    dZ = size * float(level) * rho ** np.arange(T)
     return np.r_[np.zeros(delay), dZ[:T-delay]]
 
 
@@ -305,12 +319,13 @@ def _anderson(X, F, m):
 
 
 def solve_dyn(hank, ss, shock, dZ, unknowns, targets, calib, var, moving=True, jac=None,
-              strict=True, gpi=0.15, kpi=40, mU=5, damp=1.0, wdw=None, tol=1e-4, ptol=1e-3,
-              utol=1e-3, max_pi=None, maxit=300, verbose=False, adapt=True, patience=8):
+              strict=True, gpi=0.15, kpi=40, mU=5, damp=1.0, tol=1e-4, ptol=1e-3, utol=1e-3,
+              max_pi=None, maxit=300, verbose=False, adapt=True, patience=8):
     """Solve the Dynamics by iterating the transition matrix Pi.
     Pi stops once it has settled, then we polish the targets U.
 
-    shock           :  string,    the exogenous variable input name ('Tr', 'rstar')
+    shock           :  string,    the exogenous variable input name ('Tr', 'rstar', 'Z'), or
+                                  'delta_F': the formal layoff probability, which enters Pi itself
     dZ              :  list,      the shock's path, normally an AR(1)
     unknowns        :  list,      variables that moves, solving `targets`
     moving          :  bool,      allow Pi_s to move, endogeneously
@@ -321,7 +336,6 @@ def solve_dyn(hank, ss, shock, dZ, unknowns, targets, calib, var, moving=True, j
     kpi             :  int,       MAX steps of U per Pi step (Pi waits for err < tol until then)
     mU              :  int,       Anderson depth on U (0 = plain Newton)
     max_pi          :  int,       stop after this many Pi steps, None runs until converged
-    wdw             :  int,       quarters that must converge, None is all of T
     tol, ptol, utol :  value,     target residuals; tol and ptol scale with the shock; dU is the path
                                   move of U per unit of Pi step (what a full step would move)
     strict          :  bool,      False hands back the last iterate instead of raising"""
@@ -329,13 +343,13 @@ def solve_dyn(hank, ss, shock, dZ, unknowns, targets, calib, var, moving=True, j
     t0, T = time.time(), len(dZ)
     sh = float(np.max(np.abs(dZ)))
     tol, ptol = tol * sh, ptol * sh
-    win = T if wdw is None else wdw
     prc = [k for k in PRC if k in unknowns]
-    inp = {shock: dZ}
-    if moving: inp['Pi'] = np.zeros((T,) + ss['Pi'].shape)     # dP = Change in Pi_s
+    dlt = shock == 'delta_F'                                   # a shock to Pi, not a DAG input
+    inp = {} if dlt else {shock: dZ}
+    if moving or dlt: inp['Pi'] = np.zeros((T,) + ss['Pi'].shape)     # dP = Change in Pi_s
     Js, HU = _dyn_jacobian(hank, ss, unknowns, targets, inp, T, {} if jac is None else jac)
 
-    if moving:
+    if moving or dlt:
         e_grid, Pi_e, a_grid, thetaF, probF, thetaI, probI =\
             make_egrid(calib['rho_e'], calib['sd_e'], calib['nE'], calib['amin'],
                        calib['amax'], calib['nA'], calib['sigma_F'],
@@ -346,6 +360,14 @@ def solve_dyn(hank, ss, shock, dZ, unknowns, targets, calib, var, moving=True, j
         hhi = ss.internals['household']
         V_ss, Va_ss, D_ss = hhi['V'], hhi['Va'], hhi['D']
         tgrid, mass = (e_grid, thetaF, thetaI, a_grid), D_ss.sum(1)
+
+    cd = lambda t: {**calib, 'delta_F': calib['delta_F'] + float(dZ[t])} if dlt else calib
+    if dlt:                                  # layoffs move Pi directly, at the SS choices
+        C0, A0 = _choice(V_ss, Va_ss, calib['sig'], calib['nT'], calib['nE'], probF, probI)
+        q0 = _test(calib, D_ss, *tgrid)
+        P0 = lambda c_: _assemble(C0, A0, D_ss, c_, q0, calib['nT'], calib['nE'], Pi_b, Pi_e)[0]
+        base = P0(calib)
+        for t in range(T): inp['Pi'][t] = P0(cd(t)) - base
 
     flat = lambda d: np.concatenate([np.asarray(d[k]) for k in unknowns])
     U   = ImpulseDict({k: np.zeros(T) for k in unknowns})
@@ -367,8 +389,7 @@ def solve_dyn(hank, ss, shock, dZ, unknowns, targets, calib, var, moving=True, j
         # MOVING: Pi_t is chosen at the end of t over the t+1 values, at the t prices.
         if upd:
             h, sc = td.internals['household'], np.zeros(T)
-            dPs = np.zeros((win,) + ss['Pi'].shape)         # the gaps in the window
-            d = np.array([np.abs(U[k][:win] - U_p[k][:win]) / max(float(np.max(np.abs(U[k][:win]))), 1e-12)
+            d = np.array([np.abs(U[k] - U_p[k]) / max(float(np.max(np.abs(U[k]))), 1e-12)
                           for k in unknowns])               # U moved by the last Pi step
             dn = float(d.max()) / gpi if npi else float(d.max())    # per unit of Pi step
             if adapt and npi > 1: gpi = float(np.clip(gpi * (0.5 if dn > 1.05 * dU else 1.1), 0.01, 0.5))
@@ -381,16 +402,14 @@ def solve_dyn(hank, ss, shock, dZ, unknowns, targets, calib, var, moving=True, j
                 s1 = min(t + 1, T - 1)          # the choice at t is over the t+1 values
                 C, A = _choice(V_ss + h['V'][s1], Va_ss + h['Va'][s1], calib['sig'],
                                  calib['nT'], calib['nE'], probF, probI)
-                dP = _assemble(C, A, D, calib, _test(ct, D, *tgrid), calib['nT'],
+                dP = _assemble(C, A, D, cd(t), _test(ct, D, *tgrid), calib['nT'],
                                  calib['nE'], Pi_b, Pi_e)[0] - ss['Pi'] - inp['Pi'][t]
-                if t < win: dPs[t] = dP
-                else: inp['Pi'][t] += gpi * dP
+                inp['Pi'][t] += gpi * dP
                 sc[t] = (np.abs(dP) * mass[:, None]).max()
-            inp['Pi'][:win] += gpi * dPs
-            dpi, dU, U_p = float(sc[:win].max()), dn, {k: np.array(U[k]) for k in unknowns}
+            dpi, dU, U_p = float(sc.max()), dn, {k: np.array(U[k]) for k in unknowns}
             ku, tu = np.unravel_index(d.argmax(), d.shape)
             npi += 1
-            tag = (f"  Pi step {npi}: |dPi|={dpi:.1e} @t{int(sc[:win].argmax())}"
+            tag = (f"  Pi step {npi}: |dPi|={dpi:.1e} @t{int(sc.argmax())}"
                    f"  |dU/g|={dU:.1e} on `{list(unknowns)[ku]}` @t{tu}  gain={gpi:.2f}")
         if verbose:
             print(f"  it {it:3d}  |err|={err:.1e} on `{worst}`{tag}  ({(time.time()-t0)/60:.1f}min)", flush=True)
@@ -431,14 +450,14 @@ def solve_dyn(hank, ss, shock, dZ, unknowns, targets, calib, var, moving=True, j
     return {v: td[v] for v in var}
 
 
-def irf_builder(hank, ss, calib, unknowns, targets, var, wdw=None):
-    # IRF after a shock: `benef`, `full` and `realloc`. `Td` keeps the first quarters.
+def irf_builder(hank, ss, calib, unknowns, targets, var):
+    # IRF after a shock: `benef`, `full` and `realloc`.
     jac = {}
     def build(shock, dZ, unk=unknowns, targ=targets, v=var,
               split=True, moving=True, verbose=False, **kw):
         def run(mv):                       # % deviation from SS; pi has SS = 0, so it stays in pp
-            irf = solve_dyn(hank, ss, shock, dZ, unk, targ, calib, v, moving=mv,
-                            wdw=wdw, verbose=verbose, jac=jac, **kw)
+            irf = solve_dyn(hank, ss, shock, dZ, unk, targ, calib, v,
+                            moving=mv, verbose=verbose, jac=jac, **kw)
             return {x: p / float(ss[x]) if abs(float(ss[x])) > 1e-12 else p for x, p in irf.items()}
         if not split: return run(moving)
         benef, full = run(False), run(True)

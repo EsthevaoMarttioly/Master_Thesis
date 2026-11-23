@@ -86,6 +86,12 @@
   \vspace{0.4cm}
 }
 
+\newcommand{\MyAbstract}[1]{
+  \noindent\rule{\textwidth}{0.4pt}\par
+  \begin{center}\bfseries Abstract\end{center}
+  \justifying #1\par\vspace{0.8cm}
+}
+
 % --- Seções
 \titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
 \titlespacing*{\section}{0pt}{1.2em}{0.6em}
@@ -96,7 +102,18 @@
 
 \TitleBlock
 
-\hrule
+%---------------------------------------------------
+%	ABSTRACT
+%---------------------------------------------------
+
+\MyAbstract{ abstract abstract
+}
+
+\begin{spacing}{0.10}
+\noindent
+\rule{\linewidth}{0.4pt} \\
+\rule{\linewidth}{0.4pt}
+\end{spacing}
 \vspace{1.0em}
 
 %---------------------------------------------------
@@ -109,15 +126,15 @@ the strategies spread around the world was the Conditional Cash Transfers (CCT),
 targeted fiscal transfer to protect the most vulnerable individuals. Among the main
 examples, we can cite \textit{Bolsa Família} (Brazil), \textit{Asignación Universal por
 Hijo} (Argentina), \textit{Progresa/Oportunidades} (Mexico), and \textit{Familias en
-Acción} (Colombia). Although each program has its specificities, they all share the same
-purpose: income redistribution.
+Acción} (Colombia). Although the programs differ in their details, they all share the
+same purpose: income redistribution.
 
 Nevertheless, these programs have been used as insurance against recessions or crises,
 as they can help to mitigate the negative effects of economic shocks. For example, in
 Brazil, \textit{Bolsa Família}'s mean value rose from R\$ 187 to R\$ 600 between 2019
-and 2023 in order to stabilize income during the pandemic. Even though the program was
-designed, and almost always evaluated, as redistribution, it became a clear
-stabilization instrument against aggregate shocks.
+and 2023 to stabilize income during the pandemic. Even though the program was designed,
+and almost always evaluated, as redistribution, it became a clear stabilization
+instrument against aggregate shocks.
 
 In addition, these programs may offer an automatic stabilization mechanism, as their
 coverage increases when the economy is in a downturn, since unemployment rises and
@@ -128,77 +145,68 @@ transfers to HtM households are known to have a large impact on aggregate demand
 \parencite{auclert2023trickling,auclert2024intertemporal}, which would be expected to
 support consumption in recessions.
 
-On the other hand, these programs are means-tested, and the eligibility is based on the
-household's income, but it is not directly verified when the household is informal.
-Therefore, CCTs may encourage households to move to informality, where they are more
-vulnerable to shocks. In economies where almost half of the workforce is informal, as in
-Brazil, Conditional Transfers improve safeguards to the poorest, but increase the total
-informality, and informal income is precisely what a downturn hits hardest. For example,
-in Brazil, informal workers lose their jobs twice as often as formal ones, face more
-volatile earnings \parencite{engbom2022earnings}, and have no access to unemployment
-insurance. Although informality buffers employment over the cycle
+These programs are means-tested, and the eligibility is based on the household's income,
+but it is not directly verified when the household is informal. Therefore, CCTs may
+encourage households to move to informality, where they are more vulnerable to shocks.
+In economies where almost half of the workforce is informal, as in Brazil, Conditional
+Transfers improve safeguards to the poorest, but increase the total informality, and
+informal income is precisely what a downturn hits hardest. For example, in Brazil,
+informal workers lose their jobs twice as often as formal ones, face more volatile
+earnings \parencite{engbom2022earnings}, and have no access to unemployment insurance.
+Although informality buffers employment over the cycle
 \parencite{fernandez2015informal}, informal workers' income is the most exposed to
 shocks.
 
 This paper asks whether a CCT stabilizes an economy with a large informal sector. Beyond
 the \textit{direct effect} of the shock, which is there with or without the program, a
 CCT operates through three channels. The \textit{benefit channel} is the transfer
-itself: it relaxes the budget of low-wealth households during the downturn, stabilizing
-their consumption. The \textit{labor channel} is the composition the program leaves
-behind in the long run: by raising informality, the economy meets the shock with more
-workers in the informal sector. Finally, the \textit{reallocation channel} is the
+itself: it relaxes the budget of low-wealth households during the downturn, which
+stabilizes their consumption. The \textit{labor channel} is the composition the program
+leaves behind in the long run: by raising informality, the economy meets the shock with
+more workers in the informal sector. Finally, the \textit{reallocation channel} is the
 movement between sectors along the transition itself, as the shock changes the relative
-value of a formal job. I answer the question with a Heterogeneous-Agent New Keynesian
-(HANK) model with a formal and an informal sector, in which households choose their
-sector every time they receive a job offer, and the CCT is means-tested and conditional
-on not holding a formal job.
-
-Whether or not the program stabilizes the economy has implications for how individual
-consumption is affected during recessions, and for how monetary policy should operate
-within such economies. If it behaves as an automatic stabilizer, its impact is
-well-known, and policies of this type have been studied \parencite{mckay2016role}. These
-stabilizers are countercyclical instruments that help to smooth consumption and mitigate
-the negative effects of economic shocks. However, a stabilizer that makes disposable
-income less sensitive to the cycle also weakens the income channel through which
-monetary policy operates, so the central bank must move rates further for the same
-effect, a trade-off that \textcite{bilbiie2024stabilization} have explored.
-
-As a matter of fact, informality itself has an effect on monetary transmission. A larger
-informal sector means more flexible wages, which flattens the aggregate Phillips curve
-and weakens the real effects of policy \parencite{alberola2020does}. However, it also
-means a larger share of liquidity-constrained households, which strengthens the income
-channel through which policy operates. In this calibration the second effect dominates.
+value of a formal job.
 
 The HANK literature has studied the effects of unemployment insurance (UI) as a
-stabilizer \parencite{gorn2024assessing,kekre2023unemployment}. Even though both seem
-similar, UI is conditional on having had a formal job, so it encourages formality, while
-disincentivizing search effort and work effort. On the other hand, CCT is conditional on
-not holding a formal job, and its means test is not directly verifiable. Therefore,
-while UI encourages formality but discourages job search, CCT's mechanism operates on
-the sector of employment, which is central in developing countries.
+stabilizer. The two instruments look alike, but UI is conditional on having held a
+formal job, so it rewards formality and distorts search effort
+\parencite{gorn2024assessing,kekre2023unemployment}. A CCT is conditional on not holding
+one, so its distortion falls on the sector of employment, the margin that matters most
+in a labor market this informal.
+
+The answer matters for monetary policy as much as for the households the program
+protects. An instrument that makes disposable income less sensitive to the cycle smooths
+consumption \parencite{mckay2016role}, but it also mutes the income channel the central
+bank works through, so the same contraction asks for a larger move in rates, a trade-off
+that \textcite{bilbiie2024stabilization} study. Informality pulls in both directions at
+once. A larger informal sector means more flexible wages, which flattens the aggregate
+Phillips curve and weakens the real effects of policy \parencite{alberola2020does}, but
+it also means more liquidity-constrained households, which strengthens the income
+channel. In this calibration the second force dominates.
 
 The evidence speaks to each force on its own. At the micro level,
 \textcite{uchiyama2019conditional} shows that \textit{Progresa} helps
 consumption-smoothing and \textcite{de2006can} suggest that CCT can act as a safety net
-against natural disasters. On the other hand, \textcite{garganta2015impact}, in their
-analysis of the \textit{Asignación Universal por Hijo}, and \textcite{de2015bolsa}, in
-their study of the \textit{Bolsa Família}, indicate that transfers conditioned on income
-lead individuals to shift from formal to informal employment. Yet,
-\textcite{gerard2026cash} show that an expansion of the BF program increased formal
-employment at the local level, due to an uptick in the local economic activity.
+against natural disasters. \textcite{garganta2015impact}, in their analysis of the
+\textit{Asignación Universal por Hijo}, and \textcite{de2015bolsa}, in their study of
+the \textit{Bolsa Família}, indicate that transfers conditioned on income lead
+individuals to shift from formal to informal employment. Yet, \textcite{gerard2026cash}
+show that an expansion of the BF program increased formal employment at the local level,
+due to an uptick in the local economic activity.
 
-% The Brazilian evidence is split by program size. Fruttero et al. (2020), using data from
-% 2007–2011 when the benefit was worth about 15\% of median labor income, find that Bolsa
-% Família raised formal employment among beneficiaries. After the 2023 expansion the
-% benefit is worth about 35\% of median labor income, and Duque (2025) finds the probability
-% of formal employment among newly eligible families falling by 13\%. The model is calibrated
-% to the post-expansion program.
+The Brazilian evidence is split by program size. Using data from 2007--2011, when the
+benefit was about 15\% of median labor income, \textcite{fruttero2020social} find that
+\textit{Bolsa Família} raised formal employment among beneficiaries. However, after the
+2023 expansion when the benefit became about 35\% of median labor income,
+\textcite{schymura2025bolsa} finds the probability of formal employment among newly
+eligible families falling by 13\%.
 
 Reduced-form designs identify one channel at a time, and local estimates difference out
 both the monetary response and the national financing of the program. The aggregate and
-dynamic net effect of a CCT requires a general equilibrium model in which both channels
-operate. HANK models are well-suited for this task, as they allow for agents
-heterogeneity that permit targeted transfers to a fraction of households.
+dynamic net effect of a CCT requires a general equilibrium model in which the three
+channels operate. A HANK model is the natural setting, because it carries the MPC
+heterogeneity that makes a targeted transfer bite and the general equilibrium that
+prices it.
 
 This paper builds a HANK model in which households are formal workers, informal workers
 or unemployed, and they choose their sector every time they receive a job offer. The
@@ -222,77 +230,99 @@ Since each household is observed for five consecutive quarters,
 \textcite{osorio2022montagem}'s methodology makes it possible to reconstruct the flows
 between formal work, informal work and unemployment.
 
-I implemented a counterfactual without the \textit{Bolsa Família} benefit and with a
-``Total Compliance'' transfer, where all and only eligible households receive the
-benefit. I found that \textit{Bolsa Família} amplifies the economy's response to a
-monetary contraction rather than damping it, contrary to the findings of the
-unemployment-insurance literature. A one percentage point increase in the policy rate
-lowers cumulative consumption by 1.40\% after four quarters in an economy without the
-program, and by 1.75\% with it, and formal output falls by 1.65\% against 2.24\%. The
-benefit channel stabilizes, but it is outweighed by the other two. At four quarters the
-labor channel accounts for two thirds of the consumptions gap, while at twentieth
-quarter the reallocation is bigger. The dynamic reallocation effect on consumption is
-small, but it is not negligible in the aggregate. For formal output, reallocation
-accounts for more than the entire gap at long horizons.
-% say about change in informal share, relate to literature, and explain share_share_counterfactual
+We check the size of the informality disincentive the model generates against the micro
+evidence. Comparing beneficiaries with non-beneficiaries of the same productivity,
+patience and wealth, the transfer lowers the quarterly probability that an informal
+worker moves to a formal job by $21.7\%$, against the $40\%$ that
+\textcite{garganta2015impact} estimate for the \textit{Asignación Universal por Hijo}.
+Per beneficiary, then, the disincentive in the model is about half the Argentine
+estimate. But our economy without the program has $9.0$ percentage points fewer informal
+workers, where \textcite{garganta2015impact} find close to $3$. Their estimate compares
+individuals within the same labor market, so the control group is treated too, and the
+two numbers were never going to line up.
 
-This is not an argument against the program. Welfare is 2.9\% higher in
+We find that \textit{Bolsa Família} amplifies the economy's response to a monetary
+contraction rather than damping it, with effects contrary to those of unemployment
+insurance. A one percentage point increase in the policy rate lowers cumulative
+consumption by 1.40\% after four quarters in an economy without the program, and by
+1.75\% with it, while formal output falls by 1.65\% against 2.24\%. Almost all of the
+difference is the labor channel, while the benefit channel is small and the reallocation
+along the transition is second order. What amplifies the shock is therefore not what the
+program does during the recession, but the labor force it leaves behind before the
+recession begins.
+
+The amplification survives every robustness exercise. It is larger when informal wages
+are stickier and smaller when they are more flexible, which is the channel through which
+informality is usually said to weaken monetary transmission, but it does not change sign
+even at the most flexible value considered.
+
+What does change the sign is the shock. When the economy meets a $20\%$ rise in the
+probability of losing a formal job, the same composition works the other way: the
+program has already moved workers out of the sector the shock strikes, so unemployment
+rises by less and cumulative consumption falls by $1.22\%$ against $1.37\%$ without the
+program over the first year. A fall in formal productivity is different again, being
+reallocative rather than contractionary and pushing labor into the informal sector on
+its own. Consumption barely moves, but formal output falls by $1.30\%$ with
+\textit{Bolsa Família} against $0.06\%$ without it, and two thirds of that difference is
+the reallocation channel.
+
+This is not an argument against the program. Welfare is $2.9\%$ higher in
 consumption-equivalent terms with \textit{Bolsa Família} than without it, and the
-unemployed and the informal gain the most. The insurance the program gives an individual
-household and the stability it gives the aggregate are different objects, and here they
-pull in opposite directions.
+unemployed and the informal gain the most. The separation shock is the clearest case:
+the composition that amplifies a monetary contraction is the same that shields
+households when the shock falls on formal jobs, because the program had moved them away
+from the risk.
 
-Enforcement makes the trade-off worse. When the take-up and the withdrawal are
-immediate, it lowers the formal share by a further 8 percentage points, raises the HtM
-share from 33.1\% to 46.5\%, deepens the contraction, and costs 2.2\% in
-consumption-equivalent welfare, at the same fiscal cost. The administrative friction
-that looks like a defect of the program is doing part of its insurance work.
-% explain the productivity shock and the unemployment shock
+Enforcement makes the trade-off worse. With a ``Total Compliance'' transfer, where all
+and only eligible households receive the benefit, it lowers the formal share by a
+further 8 percentage points, raises the HtM share from 33.1\% to 46.5\%, deepens the
+contraction, and costs 2.2\% in consumption-equivalent welfare, at the same fiscal cost.
+The administrative friction is doing part of the program's insurance work.
 
 
 %---------------------------------------------------
 % Literature
-\textit{Related Literature.}
-The recent HANK literature shows that transfers have real effect becacuse MPCs are
-heterogeneous and Ricardian equivalence fails
-\parencite{kaplan2014model,kaplan2018monetary}. \textcite{auclert2024intertemporal} shows
-that debt-financed transfers give larger and more unequal multipliers
+\textit{Related Literature.} The recent HANK literature shows that transfers have real
+effect because MPCs are heterogeneous and Ricardian equivalence fails
+\parencite{kaplan2014model,kaplan2018monetary}. \textcite{auclert2024intertemporal}
+shows that debt-financed transfers give larger and more unequal multipliers
 \parencite{auclert2023trickling}, and the incidence of the financing taxes shapes the
-response \parencite{ferriere2025heterogeneous,bartal2024consumption}. In all these the set
-of recipients is fixed by the policy rule, but here it is an equilibrium object: the means
-test changes who is eligible by changing where people work, so the targeting responds
-to the policy and the cycle
+response \parencite{ferriere2025heterogeneous,bartal2024consumption}. In all these the
+set of recipients is fixed by the policy rule, but here it is an equilibrium object: the
+means test changes who is eligible by changing where people work, so the targeting
+responds to the policy and the cycle.
 
 A second literature embeds unemployment risk in HANK \parencite{ravn2021macroeconomic}
 and studies unemployment insurance and progressive taxation as stabilizers
-\parencite{mckay2016role,mckay2021optimal,kekre2023unemployment,gorn2024assessing}, while
-\textcite{bilbiie2024stabilization} ask how stabilization and redistribution should be
-divided between monetary and fiscal policy. In these economies, the instrument's moral
-hazard runs through search effort. I study an instrument whose distortion runes through
-the sector of employment, is an economy where close to half of all jobs lie beyond the
-reach of unemployment insurance, and I find the opposite sign: the program amplifies
-rather than stabilizes.
+\parencite{mckay2016role,mckay2021optimal,kekre2023unemployment,gorn2024assessing},
+while \textcite{bilbiie2024stabilization} ask how stabilization and redistribution
+should be divided between monetary and fiscal policy. In these economies, the
+instrument's moral hazard runs through search effort. We study an instrument whose
+distortion runs through the sector of employment, in an economy where close to half of
+all jobs lie beyond the reach of unemployment insurance, and we find the opposite sign:
+the program amplifies rather than stabilizes.
 
 Structural work on Latin American labor markets shows that informality reflects worker
 selection as well as firm choices \parencite{meghir2015wages,ulyssea2018firms}, that
 informal earnings are riskier \parencite{engbom2022earnings,finamor2025labor}, and that
 the labor-market policy interacts with the informal margin
-\parencite{esteban2021labor,gerard2021informal}. At business-cycle frequency, informality
-raises aggregate volatility \parencite{restrepo2014macroeconomic} and informal employment
-is countercyclical \parencite{fernandez2015informal}. \textcite{motta2025monetary} and
-\textcite{garcia2024transmission} bring informal employment into HANK to study monetary
-transmission, but with exogenous sector decision. I let sector decision respond to
-continuation values along the transition path, discipline it with worker flows and
-within-worker wage changes, and use it to evaluate a fiscal instrument.
+\parencite{esteban2021labor,gerard2021informal}. At business-cycle frequency,
+informality raises aggregate volatility \parencite{restrepo2014macroeconomic} and
+informal employment is countercyclical \parencite{fernandez2015informal}.
+\textcite{motta2025monetary} and \textcite{garcia2024transmission} bring informal
+employment into HANK to study monetary transmission, but with exogenous sector
+decisions. We let the sector decision respond to continuation values along the
+transition path, discipline it with worker flows and within-worker wage changes, and use
+it to evaluate a fiscal instrument.
 
 Finally, the microeconomic evidence on CCTs is extensive
 \parencite{fiszbein2009conditional}, and their interaction with informality is a
 long-standing concern \parencite{levy2010good}. The Brazilian evidence on formal
 employment is mixed \parencite{fruttero2020social,gerard2026cash}. Quantitative
 macroeconomic work compares conditional with universal transfers in the long run
-\parencite{ferreira2025cash,luduvice2024macroeconomic,guimaraes2024imperfections}.
-These are steady-state comparisons without nominal rigidity. I study the short-run
-response to aggregate shocks, and the reallocation the program sets off between them.
+\parencite{ferreira2025cash,luduvice2024macroeconomic,guimaraes2024imperfections}. These
+are steady-state comparisons without nominal rigidity. We study the short-run response
+to aggregate shocks, and the reallocation the program sets off between them.
 
 \textit{Outline.} The rest of the paper proceeds as follows. Section 2 presents the
 model. Section 3 describes the data, the calibration and the estimation. Section 4
@@ -312,7 +342,7 @@ in the economy: households, firms, labor unions, and the government.
 Households are heterogeneous \parencite{aiyagari1994uninsured}, workers and firms join
 in a formal-informal setup, and the rest of the economy follows the textbook New
 Keynesian model \parencite{gali2015monetary}. The economy starts in the deterministic
-steady-state.
+steady state.
 
 %---------------------------------------------------
 %	HOUSEHOLDS
@@ -320,8 +350,8 @@ steady-state.
 Assume there exists a continuum $i\in[0,1]$ of ex-ante identical households, but
 experiencing idiosyncratic shocks in labor productivity and discount factor.
 
-Households enjoy a separable CRRA utility over consumption $c_{i,t}$ and worked hours
-$h_{i,t}$, which we define $u(c_{i,t}, v_{i,t}) =  u(c_{i,t}) - v(h_{i,t})$ as
+Households have separable CRRA preferences over consumption $c_{i,t}$ and worked hours
+$h_{i,t}$, $u(c_{i,t}, h_{i,t}) = u(c_{i,t}) - v(h_{i,t})$, and solve
 \[
 \max_{c_{i,t},h_{i,t}} \; \E_0 \sum_{t=0}^\infty \beta^t \left[
 \frac{c_{i,t}^{1-\frac{1}{\gamma}}}{1 - \frac{1}{\gamma}}
@@ -330,20 +360,20 @@ $h_{i,t}$, which we define $u(c_{i,t}, v_{i,t}) =  u(c_{i,t}) - v(h_{i,t})$ as
 \]
 where $\gamma$ is the elasticity of intertemporal substitution (EIS) and $\varphi$ is
 the Frisch elasticity of labor supply. Households save into a mutual fund of liquid
-assets $a_{i,t}$ with ex-post real return $1+r_t^a$, and pays consumption taxes
+assets $a_{i,t}$ with ex-post real return $1+r_t^a$, and pay consumption taxes
 $\tau^c_t$.
 
 A household faces idiosyncratic labor productivity shocks $e_{i,t}$ with
 $\E[e_{i,t}] = 1$, and discount factor heterogeneity $\beta_i\in\{ \beta_L, \beta_H \}$,
-and we fix $\omega_I$ impatient households. They can work in the formal or informal
-sector, or be unemployed $s\in\{F,I,U\}$. Each sector has a specific productivity
-$\theta^s_{i,t}$ which their wage depends on, re-drawn on each new offer, with
-$\E\!\left[\theta^F_{i,t}\right] = 1$.
+and a share $\omega_I$ of households is impatient. They can work in the formal or
+informal sector, or be unemployed $s\in\{F,I,U\}$. Each sector has a specific
+productivity $\theta^s_{i,t}$ that their wage depends on, re-drawn on each new offer,
+with $\E\!\left[\theta^F_{i,t}\right] = 1$.
 
 Formal workers earn labor income $(1-\tau_{\ell}) w_t h_{i,t} e_{i,t} \theta_{i,t}^F$,
 while informal workers earn $w_t^I h_{i,t}^I e_{i,t} \theta_{i,t}^I$, where $w_t$ and
-$w_t^I$ are the baseline wage, $\tau_{\ell}$ is a fixed labor income tax rate.
-Unemployed earn a subsistence income $y_t^U$. Let $y_t(s,e,\theta)$ be this
+$w_t^I$ are the baseline wages, $\tau_{\ell}$ is a fixed labor income tax rate. The
+unemployed earn a subsistence income $y_t^U$. Let $y_t(s,e,\theta)$ be this
 non-financial income,
 \[
     y_t(s,e,\theta) = \begin{cases}
@@ -356,13 +386,13 @@ non-financial income,
 Let $b_{i,t}\in\{0,1\}$ be the \textit{Bolsa Família} (BF) status, so that the transfer
 size is $T_{i,t} = T_t b_{i,t}$. At the end of each period, non-recipients in
 informality or unemployment enter with probability $\lambda$ if eligible by an income
-criterium $y_{i,t} + r_t^a a_{i,t} < \bar y$, where $y^U$ does not count for means test.
-At the same time, beneficiaries face a probability $\rho_s$ of being audited, where
-$\rho_F > \rho_I$.
+criterion $y_{i,t} + r_t^a a_{i,t} < \bar y$, where $y^U$ does not count for the means
+test. At the same time, beneficiaries face a probability $\rho_s$ of being audited,
+where $\rho_F > \rho_I$.
 
 We assume that audited formal recipients always leave, while informal and unemployed
 households stay only if eligible. Formal income is cross-checked automatically, however,
-the lag between entering a formal job and losing the benefit motivates a $\rho_F < 1$.
+the lag between entering a formal job and losing the benefit is what makes $\rho_F < 1$.
 Therefore, the probability of being a recipient next period is
 \[
 \P\left[b'=1 | s,b,\theta,e,a \right] = q(s,b,\theta,e,a)
@@ -372,15 +402,14 @@ Therefore, the probability of being a recipient next period is
 \end{cases}
 \]
 
-However, we assume that assets are hidden from the government, so the agency approves
-within a group of observationally identical households, given by
-$x = (s,b,\theta,\beta, e)$. Thus, the agency approves with a conditional probability
-$\bar Q(x,b)$, weighted by the assets distribution, given by
+However, we assume that assets are hidden from the government, so the agency can only
+condition on the observable group $x = (s,b,\theta,\beta,e)$. It therefore approves with
+a probability averaged over the asset distribution within that group,
 \[
 \bar Q(x) = \E\left[ q(x,a) | x \right].
 \]
 
-Their budget constraint at time $t$ reads:
+The household's budget constraint at $t$ reads
 \[
 (1+\tau^c_t) c_{i,t} + a_{i,t} = (1+r_t^a) a_{i,t-1} + y_{i,t}(s,e,\theta) + T_t b_{i,t}.
 \]
@@ -388,10 +417,10 @@ Their budget constraint at time $t$ reads:
 Incomplete markets impose a borrowing constraint $a_{i,t} \geq \underline{a}$. Frictions
 in the labor market imply that workers delegate their labor supply decisions to labor
 unions, and thus take worked hours as given, so their labor disutility is internalized
-at the union level, not by individual households, such as \textcite{motta2025monetary}.
+at the union level, not by individual households, as in \textcite{motta2025monetary}.
 
-Such as \textcite{esteban2021labor} and \textcite{finamor2025labor}, given a sector $s$,
-we assume that each worker faces an exogenous layoff probability $\delta_s$, and
+Following \textcite{esteban2021labor} and \textcite{finamor2025labor}, given a sector
+$s$, we assume that each worker faces an exogenous layoff probability $\delta_s$, and
 receives an offer from $s$ with probability $\pi_s$ if employed or $\pi_s^U$ if
 unemployed. The household accepts the offer with the higher value, smoothed by additive
 idiosyncratic preference shocks explained in the Appendix.
@@ -415,7 +444,7 @@ The Bellman Equation for each individual $i$ in sector $s\in\{F,I\}$ is
         = (1+r_t^a) a + y_t(s,e,\theta) + T_t b \\
     &a' \in [\underline a, \infty),
 \end{align*}
-where workers take hours as given. And for each unemployed worker is
+where workers take hours as given. And for each unemployed worker it is
 \begin{align*}
     V_t^U(a,e,\beta) = &\max_{c,a'} \Bigg\{
     \frac{c^{1-\frac{1}{\gamma}}}{1-\frac{1}{\gamma}}
@@ -432,14 +461,14 @@ where workers take hours as given. And for each unemployed worker is
     &a' \in [\underline a, \infty).
 \end{align*}
 
-We denominate the steady-state size of each sector $s\in\{F,I,U\}$ as $\alpha_s$, such
-that $\alpha_F+\alpha_I+\alpha_U=1$. Let $\Lambda_t(s,b,\theta,\beta,e,a)$ be the
-household distribution over a given period of time.
+We denote the steady-state size of each sector $s\in\{F,I,U\}$ as $\alpha_s$, such that
+$\alpha_F+\alpha_I+\alpha_U=1$. Let $\Lambda_t(s,b,\theta,\beta,e,a)$ be the household
+distribution over a given period of time.
 
 %---------------------------------------------------
 %	FIRMS
 \subsubsection*{Firms}
-In the firm side, there is a representative final-good producer that aggregates a
+On the firm side, there is a representative final-good producer that aggregates a
 continuum of $j\in[0,1]$ intermediate inputs produced by formal firms,
 \[
 Y_t = \left(
@@ -448,35 +477,35 @@ Y_t = \left(
 \]
 where $\varepsilon>0$ is a constant substitution elasticity (CES).
 
-Each intermediate good $j$ is produced by a monopolistic competitive firm
-$y_{j,t} = Z_{t} l_{j,t} - \Phi $, where $\Phi$ is an Overhead Cost. They hire labor at
-real wage $w_t$ and set a constant markup of $\mu = \frac{\varepsilon}{\varepsilon-1}$.
-Hence, $P_t = \mu W_t/Z_t$, and real wage equals $w_t = Z_t/\mu$ at every date in
-steady-state. There is a mass $1$ of outstanding firm shares with end-of-period price
-$p_t^e$ \parencite{auclert2025fiscal}.
+Each intermediate good $j$ is produced by a monopolistically competitive firm with
+technology $y_{j,t} = Z_{t} l_{j,t} - \Phi$, where $\Phi$ is an overhead cost. They hire
+labor at real wage $w_t$ and set a constant markup of
+$\mu = \frac{\varepsilon}{\varepsilon-1}$. Hence, $P_t = \mu W_t/Z_t$, and the real wage
+equals $w_t = Z_t/\mu$ in steady state. There is a mass $1$ of outstanding firm shares
+with end-of-period price $p_t^e$ \parencite{auclert2025fiscal}.
 
-We assume sticky prices following \textcite{rotemberg1982monopolistic}, standard in
-Neo-Keynesian's literature, with a quadratic adjustment cost
+We assume sticky prices following \textcite{rotemberg1982monopolistic}, standard in the
+New Keynesian literature, with a quadratic adjustment cost
 \[
 \Psi_t(\pi_t) = \frac{\mu}{\mu-1} \frac{1}{2\kappa}
 \left[ \log (1+\pi_t) \right]^2 Y_t.
 \]
 
 Firms' dividends are taxed at rate $\tau_d$, so
-$d_t = (1-\tau_d) (Y_t - w_t L_t - \Phi) - \Psi_t(\pi_t)$, where $L_t = \E[l_{j,t}]$ is
-the aggregate formal labor. Such as \textcite{hagedorn2019fiscal}, the Phillips curve
-for price inflation is given by
+$d_t = (1-\tau_d) (Y_t - w_t L_t) - \Psi_t(\pi_t)$, where $L_t = \E[l_{j,t}]$ is the
+aggregate formal labor. As in \textcite{hagedorn2019fiscal}, the Phillips curve for
+price inflation is given by
 \[
 \ln(1+\pi_t) = \kappa \left[ \frac{w_t}{Z_t} - \frac{1}{\mu}
-\right] + \frac{\ln(1+\pi_{t+1})}{1+r_{t+1}} \cdot \frac{Y_{t+1}}{Y_t},
+\right] + \frac{\ln(1+\pi_{t+1})}{1+r_{t+1}} \cdot \frac{Y_{t+1}}{Y_t}.
 \]
 
 Additionally, there is a representative informal sector operating with flexible prices
 and constant returns to scale, $Y_t^I = Z_t^I N_t^I$. The informal good is a perfect
 substitute for the formal one, so it sells at the same price $P_t$. We assume that
-informal labor demand is perfectly elastic $w_t^I = Z_t^I$. Because the real wage does
-not move, the informal sector absorbs aggregate shocks through quantities rather than
-prices: $N_t^I$ and $h_t^I$ adjust, which makes formal income more volatile.
+informal labor demand is perfectly elastic at $w_t^I = Z_t^I$. Because the real wage
+does not move, the informal sector absorbs aggregate shocks through quantities rather
+than prices: $N_t^I$ and $h_t^I$ adjust, which makes formal income more volatile.
 
 %---------------------------------------------------
 %	UNIONS
@@ -487,10 +516,11 @@ agent utility subject to \textcite{rotemberg1982monopolistic}'s adjustment costs
 assume that unions allocate all labor hours uniformly across agents, so
 $ h_{i,t} = h_t $ \parencite{auclert2025fiscal}.
 
-Also, as in \textcite{hagedorn2019fiscal}, union's objective is to maximize the utility
-of an agent with average consumption $\bar C_t = \int_0^1 c_{it} \: di$, discounted by
-the average discount factor $\bar \beta$ \parencite{auclert2021exchange}. This results
-in two Phillips curves for wage inflation $\pi_t^w = (1+\pi_t) w_t / w_{t-1} $ given by
+Also, as in \textcite{hagedorn2019fiscal}, each union's objective is to maximize the
+utility of an agent with average consumption $\bar C_t = \int_0^1 c_{it} \: di$,
+discounted by the average discount factor $\bar \beta$ \parencite{auclert2021exchange}.
+This results in two Phillips curves, one for each sector's wage inflation,
+$\pi_t^w = (1+\pi_t) w_t / w_{t-1}$ and $\pi_t^{w_I} = (1+\pi_t) w_t^I / w_{t-1}^I$,
 \[
 \ln (1+\pi_t^w)
 = \kappa_w \left[ \psi \cdot h_t^{1/\varphi}
@@ -500,38 +530,37 @@ in two Phillips curves for wage inflation $\pi_t^w = (1+\pi_t) w_t / w_{t-1} $ g
 \]
 and
 \[
-\ln (1+\pi_t^w)
+\ln (1+\pi_t^{w_I})
 = \kappa_w^I \left[ \psi \cdot \left( h_t^I \right)^{1/\varphi}
 - \frac{w_t^I}{(1+\tau^c_t) \mu_w I_t}
     \int_I e_{i,t} \theta_{i,t} u'(c_{i,t}) d\Lambda_t \right]
-+ \bar \beta_I \ln (1+\pi_{t+1}^w),
++ \bar \beta_I \ln (1+\pi_{t+1}^{w_I}),
 \]
 where the informal adjustment cost is lower than the formal one, so
 $\kappa_w^I > \kappa_w$. The informal sector is the most flexible in this economy, which
 translates into greater instability during periods of crisis.
 
-The Phillips Curve calculations for price and wage are found in the Appendix.
+The Phillips curve derivations for prices and wages are in the Appendix.
 
 %---------------------------------------------------
 %	GOVERNMENT
 \subsubsection*{Government}
-Monetary Policy follows a standard lagged Taylor Rule, without microfoundations and only
-with an inflation target, $i_t = r^*_t + \phi \pi_t$, where $r^*$ is the neutral real
-interest rate, $i_t$ is the nominal interest rates, $\pi_t$ is the inflation, and
-$\phi > 1$ \parencite{taylor1993discretion}. Let $1+r_t = (1+i_{t-1})/(1+\pi_t)$ be the
-real interest rates.
+Monetary Policy follows a standard Taylor Rule, only with an inflation target,
+$i_t = r^*_t + \phi \pi_t$, where $r^*$ is the neutral real interest rate, $i_t$ is the
+nominal interest rate, $\pi_t$ is inflation, and $\phi > 1$
+\parencite{taylor1993discretion}. Let $1+r_t = (1+i_{t-1})/(1+\pi_t)$ be the real
+interest rate.
 
-In the governmental sphere, we have a government that collects taxes, makes transfers,
-purchases public goods, and incurs debt; therefore, the government's budget constraint
-is characterized by
+The government collects taxes, makes transfers, purchases public goods, and incurs debt;
+therefore, the government's budget constraint is characterized by
 \[
 G_t + T_t \cdot \text{BF}_t + (1+r_t) B_{t-1}
 = B_t + \tau_\ell w_t L_t + \tau^c_t C_t + \tau_d (Y_t - w_t L_t).
 \]
 
-We consider two types of government policy, a revenue-neutral and a deficit-financed.
-The policymaker chooses a path of the conditional transfers and adjusts taxes or debt
-such that the budget is balanced at each period.
+We consider two types of government policy, a revenue-neutral one and a deficit-financed
+one. The policymaker chooses a path of the conditional transfers and adjusts taxes or
+debt so that the budget balances in each period.
 
 The revenue-neutral policy sets a path of $T_t$ and adjusts taxes such that
 \[
@@ -541,29 +570,29 @@ The revenue-neutral policy sets a path of $T_t$ and adjusts taxes such that
 which means that the fiscal policy is passive and the monetary policy is active. The
 nominal interest rate adjusts at least one-for-one to changes in inflation.
 
-However, governments normally finance themselves by increasing deficit and issuing new
-debt. The deficit-financed policy sets a path of $T_t$ and $\tau^c_t$, adjusting the
-debt to pay off. We assume that the government repays its debt in the long run by
+However, governments normally finance themselves by running deficits and issuing new
+debt. The deficit-financed policy sets a path of $T_t$ and $\tau^c_t$ and lets debt
+absorb the difference. We assume that the government repays its debt in the long run by
 increasing taxes, with elasticity $\phi_B$,
 \[
 \tau^c_t = \bar \tau^c + \phi_B \frac{B_{t-1} - \bar B}{C_t}.
 \]
 
-Or, in another words, using \textcite{auclert2025fiscal} notation, the debt persistency
-is defined by
+Or, in other words, using \textcite{auclert2025fiscal} notation, the debt persistence is
+defined by
 \[
 dB_t = (1+r_t) dB_{t-1} - C_t d\tau^c_t = (1 + r - \phi_B) dB_{t-1} = \rho_B dB_{t-1},
 \]
-where $\rho_B$ is the debt persistency, which we calibrate so that debt has a half-life
+where $\rho_B$ is the debt persistence, which we calibrate so that debt has a half-life
 of 5 years, so $\rho_B = {0.5}^{1/20} \approx 0.961$ and $\phi_B = \mPhiB$.
 
-This situation leads to larger multipliers and great inequality
+This situation leads to larger multipliers and greater inequality
 \parencite{auclert2023trickling}. In the presence of nominal rigidity and non-Ricardian
 consumer behavior, \textcite{angeletos2024can} show that fiscal deficits of this sort
 self finance, so $\lim_{t\to\infty} B_t = \bar B$. In a situation of monetary shock, we
-employ the revenue-neutral policy in order to avoid fiscal dominance.
+employ the revenue-neutral policy to avoid fiscal dominance.
 
-Finally, there is a mutual fund collecting household savings $a_{i,t}$ and investing on
+Finally, there is a mutual fund collecting household savings $a_{i,t}$ and investing in
 government bonds and the stock market. No-arbitrage condition guarantees that
 \[
 (1+r_{t+1}) p_t^e = p_{t+1}^e + d_{t+1} \quad \Leftrightarrow \quad
@@ -603,9 +632,9 @@ demand for labor
     &L_t^I = \int \mathbbm{1}\{s_{i,t}=I \} \cdot \theta^I_{i,t} \cdot
             e_{i,t} \cdot h_{i,t} \; d\Lambda_t(.);
 \end{align*}
-and the goods market clears when $Y + Y^I + y_t^U \alpha_U = C + G + \Psi_t$. We set the
-goods market to clear by Walras' Law. Lastly, the BF benefit is given to all eligible
-households,
+and the goods market clears when $Y_t + Y^I_t + y_t^U \alpha_U = C_t + G_t + \Psi_t$. We
+set the goods market to clear by Walras' law. Lastly, the aggregate participation in the
+program is
 \[
 \text{BF}_t = \int b_{i,t} \; d\Lambda_t(.).
 \]
@@ -622,18 +651,19 @@ $t\geq0$:
     \item Firms price according to the Price Phillips curves and the union sets wages
     according to the Wage Phillips curves, with $h_{i,t}^s = h_t^s$ for every worker;
     \item The government satisfies its budget constraint and fiscal rule, and monetary
-    policy follows the Taylor rule, with $1+r_t = (1+i_{t-1})/(1+\pi_t)$; The mutual
+    policy follows the Taylor rule, with $1+r_t = (1+i_{t-1})/(1+\pi_t)$; the mutual
     fund prices stocks by no-arbitrage and pays $r^a_t$;
     \item $A_t = B_t + p^e_t$, $L_t$ and $L^I_t$ equal the effective labor
     supplied by formal and informal workers, $\text{BF}_t = \int b \; d\Lambda_t$, and
-    $Y_t + Y^I_t = C_t + G_t + \Psi_t$ holds by Walras' law.
+    $Y_t + Y^I_t + y_t^U \alpha_U = C_t + G_t + \Psi_t$ holds by Walras' law.
 \end{enumerate}
 
 A steady state is an equilibrium in which prices and aggregates are constant, $\Lambda$
 is invariant, and $\Pi$ is a fixed point. Numerically, the transition solves for
-$\{B_t, L_t, h_t, h_t^I, \pi_t, w_t, \tau_t^c, p^e_t\}$ such that the fiscal rule, the
-asset and labor markets, the three Phillips curves, the government budget and the
-no-arbitrage condition hold.
+$\{\tau^c_t, \pi_t, w_t, h_t, h_t^I, L_t, p^e_t\}$ such that the asset and labor
+markets, the three Phillips curves, the government budget and the no-arbitrage condition
+hold. Under the deficit-financed rule $\tau^c_t$ follows the fiscal rule and $B_t$
+replaces it as an unknown.
 
 
 %---------------------------------------------------
@@ -642,16 +672,17 @@ no-arbitrage condition hold.
 \section{Calibration}
 \subsection*{Data}
 
-To calibrate this model, we use Brazilian data and standard parameters in HANK
-Literature. Most of the data refers to their average values in 2025.
+To calibrate this model, we use Brazilian data and parameters standard in the HANK
+literature. Most of the data are 2025 averages.
 
 The labor market moments were obtained in \textit{Pesquisa Nacional por Amostra de
-Domicílio Contínua} (PNAD-C), an annual survey reporting formality status, wages, weekly
-worked hours, etc. This household data is interesting to get information about the
-average and the variation of wage moments, and to calibrate the coverage of the
-\textit{Bolsa Família} in each sector of the labor force. We found that the average
-worked hours are very similar for both formal and informal workers, when we look at it
-by wage level, as shown in Figure \ref{fig:hours_wage}.
+Domicílio Contínua} (PNAD-C), a quarterly survey reporting formality status, wages,
+weekly worked hours, etc. We use this data to measure the average and the variation of
+wage moments, and to calibrate the coverage of the \textit{Bolsa Família} in each sector
+of the labor force. We find that average worked hours are very similar for formal and
+informal workers conditional on the wage level, as shown in Figure \ref{fig:hours_wage}.
+Also, the formal wage distribution has consistently higher salaries than the informal
+one, as Figure \ref{fig:wage_distribution} shows.
 
 \begin{figure}[H]
     \centering
@@ -671,22 +702,22 @@ by wage level, as shown in Figure \ref{fig:hours_wage}.
 Data\footnote{ Available in
 \href{https://aplicacoes.cidadania.gov.br/vis/data3/data-explorer.php}{VIS DATA 3} and
 \href{https://paineis.mds.gov.br/public/extensions/observatorio-do-cadastro-unico/index.html}{Cadastro
-Único}.}, a platform with several statistics about the benefit, but, to cross the BF
-status with labor market statistics, we used PNAD-C. We identify each household and
+Único}.}, a platform with several statistics about the benefit, but, to link the BF
+status to labor market statistics, we use PNAD-C. We identify each household and
 consider every individual living in a beneficiary household as receiving the benefit.
 Among those, we calculate the mean reported benefit $T$ and the mean share of
 beneficiaries.
 
 The rule to receive BF is based on a $y_\text{law} = R\$ \, 218$ threshold for the
-family income per capita, therefore there are some formal individuals receiving the
-benefit, which means that this rule is not perfectly followed, as Figure
-\ref{fig:bf_eligibility} shows. Also, CadÚnico normally delays to remove the benefit for
-non-eligible individuals, which can explain why some formal individuals receive BF.
+family income per capita, nevertheless, some formal workers receive the benefit, so the
+rule is not perfectly enforced, as Figure \ref{fig:bf_eligibility} shows. Also, CadÚnico
+normally is slow to remove the benefit for non-eligible individuals, which can explain
+why some formal individuals receive BF.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\linewidth]{data/bf_eligibility.png}
-    \caption{Familiar Wage Distribution by Sector, for Beneficiaries}
+    \caption{Family Income Distribution by Sector, for Beneficiaries}
     \label{fig:bf_eligibility}
 \end{figure}
 
@@ -704,28 +735,27 @@ fixing the informal audit probability $\rho_I = \mRhoI$ at its two-year review c
     \label{fig:bf_coverage_by_wage}
 \end{figure}
 
-The Gini coefficient of wealth was obtained from the 2025 Global Wealth Report, from
-UBS, and the Wealth Inequality Statistics were obtained from the 2024 Wealth Inequality
-Database\footnote{Available in \href{https://wid.world/world/}{WID World}.}. Assets and
-stock market data were obtained from the ANBIMA, the Brazilian Association of Financial
-and Capital Market Entity\footnote{Available in
+The wealth Gini comes from the 2025 UBS Global Wealth Report and the remaining wealth
+shares from the 2024 World Inequality Database\footnote{Available in
+\href{https://wid.world/world/}{WID World}.}. Assets and stock market data come from
+ANBIMA, the Brazilian Financial and Capital Markets Association\footnote{Available in
 \href{https://www.anbima.com.br/pt_br/noticias/investimento-dos-brasileiros-cresce-15-5-e-atinge-a-marca-de-r-8-5-trilhoes-em-2025.htm}{ANBIMA}.
 }.
 
-In order to construct quarter-to-quarter transition probabilities across the three
-sectors $s\in\{F,I,U\}$, we reconstruct the PNAD-C rotating panel using
+To construct quarter-to-quarter transition probabilities across the three sectors
+$s\in\{F,I,U\}$, we reconstruct the PNAD-C rotating panel using
 \textcite{osorio2022montagem}, which estimates the dwelling and individual identifiers
-in the survey. We also use the same methodology to calculate the persistency of each
-sector's wage and the difference between a switcher's wage, to identify the
-non-persistent productivity $\theta^F$ and $\theta^I$.
+in the survey. We also use the same methodology to calculate the persistence of each
+sector's wage and the wage change of switchers, to identify the non-persistent
+productivity $\theta^F$ and $\theta^I$.
 
-The formality status is defined as (i) formal workers have signed work card, are
-militaries, or employers, and (ii) informal workers do not have a signed work card, are
-self-employed, or unpaid family. We only consider households in the labor force,
-dropping those who are non-participating, retired, or students, to keep the empirical
-states aligned with the model's. To maintain the internal consistency with the model, we
-use hourly wage moments, which help to reduce the part-time informal workers who earn
-less.
+Formality status is defined as follows: (i) formal workers hold a signed work card, are
+in the military, or are employers; (ii) informal workers hold no signed work card, are
+self-employed, or are unpaid family workers. We only consider households in the labor
+force, dropping those who are non-participating, retired, or students, to keep the
+empirical states aligned with the model's. To keep internal consistency with the model,
+we use hourly wage moments, which limits the weight of part-time informal workers at the
+bottom of the distribution.
 
 
 %---------------------------------------------------
@@ -748,25 +778,25 @@ d\textbf{X} = \textbf{G} \, d\textbf{Z}
 = -\textbf{F}_\textbf{X}^{-1} \textbf{F}_\textbf{Z} \, d\textbf{Z}.
 \]
 
-For each shock in the value of the shock $Z_t$, we can compute the Jacobian
-$dC = \textbf{G}_{C,Z} \, dZ$ of the household consumption. The Jacobian is computed by
-perturbing the exogenous variable $Z$ and solving the model for the new equilibrium. We
-perform a monetary shock $dC = \textbf{G}_{C,i} \, di$, a productivity shock
-$dC = \textbf{G}_{C,Z} \, dZ$, and a transfer shock $dC = \textbf{G}_{C,T} \, dT$. We
-compare the monetary and the productivity shocks to the counterfactual without the
-transfer, in order to calculate the stabilization effect of the transfer
+For a shock to $Z_t$, we can compute the Jacobian $dC = \textbf{G}_{C,Z} \, dZ$ of the
+household consumption. The Jacobian is computed by perturbing the exogenous variable $Z$
+and solving the model for the new equilibrium. We perform a monetary shock
+$dC = \textbf{G}_{C,i} \, di$, a productivity shock $dC = \textbf{G}_{C,Z} \, dZ$, and a
+transfer shock $dC = \textbf{G}_{C,T} \, dT$. We compare the monetary and the
+productivity shocks to the counterfactual without the transfer, to calculate the
+stabilization effect of the transfer
 \[
 \text{Stab}(T) = dC \, \big|_{T>0} - dC \, \big|_{T=0}.
 \]
 
 A program that smooths fluctuations in consumption delivers a positive $\text{Stab}(T)$
 when facing a contraction, which can be read as a reduction in the volatility of
-consumption. This effect can be decomposed in an \textit{benefit}, a
-\textit{reallocation}, and a \textit{labor channel}, given by the Jacobian decomposition
+consumption. This effect can be decomposed into a \textit{benefit}, a \textit{labor},
+and a \textit{reallocation channel}, given by the Jacobian decomposition
 \[
 d\textbf{X} = \textbf{G}^\text{direct} \, d\textbf{Z} + \text{Stab}(T)
 =  \left[ \textbf{G}^\text{direct} + \textbf{G}^\text{benef}
-+ \textbf{G}^\text{realloc} + \textbf{G}^\text{labor} \right] \, d\textbf{Z}.
++ \textbf{G}^\text{labor} + \textbf{G}^\text{realloc} \right] \, d\textbf{Z}.
 \]
 
 The sectoral block of the transition matrix $\Pi_t$ is endogenous and depends on the
@@ -775,24 +805,25 @@ $\textbf{V}_t = (V_t^F, V_t^I, V_t^U)$. The household's distribution evolves by
 combining the asset policy with the Markov transition over the states,
 $\Lambda_{t+1} = \mathcal{T} \!\left( \Pi_t, a_t(s,\theta,\beta,e) \right)$. To solve
 the steady-state distribution, we iterate until $\Pi_t$ converges to its fixed point,
-analogue to \textcite{aguirregabiria2007sequential}.
+analogous to \textcite{aguirregabiria2007sequential}.
 
-The \textit{benefit channel} is captured by the frozen-$\Pi$. Holding sectoral sorting
-fixed, the transfer relaxes the budget of unemployed and low-income informal households,
-and, since these are high-MPC, it dampens the aggregate response
+The \textit{benefit channel} is captured by the frozen-$\Pi$ Jacobian. Holding sectoral
+sorting fixed, the transfer relaxes the budget of unemployed and low-income informal
+households, and, since these are high-MPC, it dampens the aggregate response
 \parencite{auclert2024intertemporal}.
 
-The \textit{reallocation channel} is captured by the extra response from moving-$\Pi$
-Jacobian, because the CCT raises the value of informality relative to formal work, so
-workers are tilted toward the informal sector, which is riskier.
+The \textit{labor channel} is captured by the change in the steady state, that is, how
+the sectoral composition and taxes differ between the economies with and without the
+CCT.
 
-Finally, the \textit{labor channel} is captured by the change in the steady state, that
-is, how the sectoral composition and taxes differ between the economies with and without
-the CCT. The overall \textit{stabilization effect} is the sum of these three channels.
+Finally, the \textit{reallocation channel} is captured by the extra response from
+moving-$\Pi$ Jacobian, because the CCT raises the value of informality relative to
+formal work, so workers are tilted toward the informal sector, which is riskier. The
+overall \textit{stabilization effect} is the sum of these three channels.
 
 Letting the transition respond, $d\Pi_t = \Pi_{\textbf{V}} \, d\textbf{V}_t$, yields the
 general equilibrium Jacobian $\textbf{G}$. This dynamic is obtained as the dynamic
-analogue of the steady-state: given a shock path, we iterate so that households'
+analogue of the steady state: given a shock path, we iterate so that households'
 sectoral choices are consistent with the values those very choices generate along the
 transition \parencite{auclert2021using}.
 
@@ -809,8 +840,8 @@ Each model period stands for one quarter and the computational time horizon is 1
 quarters (25 years). We internally calibrate the steady state by setting $\beta_H$ to
 balance the asset market; $\pi_F$, $\pi_I$, $\pi_{UF}$, $\pi_{UI}$ to solve the sectoral
 transition; and $\lambda$, $\bar y$, $\rho_F$ to solve the BF coverage by sector in
-steady state (Table \ref{tab:bf_coverage}). The external calibration is shown in table
-\ref{tab:ext_calibration} and the endogenous calibration is in
+steady state (Table \ref{tab:bf_coverage}). The external calibration is shown in Table
+\ref{tab:ext_calibration} and the endogenous calibration is in Table
 \ref{tab:int_calibration}.
 
 The idiosyncratic productivity follows a log-normal $AR(1)$ process,
@@ -819,14 +850,14 @@ $\varepsilon^e \sim N(0,\Var(\varepsilon^e))$ and $\Var(e) = \sigma^2_e$. This i
 approximated by a finite Markov chain with $N_e = \mNE$ grid points
 \parencite{rouwenhorst1995asset}. We also assume a log-spaced grid for assets
 $[\mAmin, \mAmax]$ with $N_a = \mNA$ points, sufficient to cover the bottom and the top
-of distribution, and a log-normal sector productivity grid
+of the distribution, and a log-normal sector productivity grid
 $\ln \theta^s \sim N(\mu_s - \sigma_s^2/2, \sigma_s^2)$, that is discretized by
-Equiprobable Bins with $N_\theta = \mNT$ nodes, where
+equiprobable bins with $N_\theta = \mNT$ nodes, where
 $\mu_s = \log \E\!\left[\theta^s_{i,t}\right]$ represents the worker's comparative
 advantage.
 
 In the household preferences, elasticity of intertemporal substitution $\gamma=\mEis$
-and Frisch elasticity $\varphi = \mVarphi$ are standard in literature\footnote{EIS
+and Frisch elasticity $\varphi = \mVarphi$ are standard in the literature\footnote{EIS
 $\gamma=\mEis$ is consistent with micro estimates surveyed by
 \textcite{havranek2015cross}.}. The disutility of labor $\psi = \mPsi$ is set to
 normalize worked hours $h = \mHF$ in steady state. Each household has a $q = \mQ$
@@ -837,9 +868,10 @@ average type duration of 25 years, used to capture a generation
 The sector transition probabilities in PNAD-C are calibrated by the layoff
 probabilities, $\delta_F = \mDeltaF$ and $\delta_I = \mDeltaI$, and by the job offer
 probabilities $(\pi_F, \pi_F^U, \pi_I, \pi_I^U) = (\mPiF, \mPiUF, \mPiI, \mPiUI)$. Since
-$\pi_s$ are calibrated to match the sectoral transitions, it is interpreted as the
-probability of job switching, which explains why $\pi_F$ is higher than $\pi_I$, and why
-$\pi_F^U$ is higher than $\pi_F$.
+the $\pi_s$ are calibrated to match the sectoral transitions, each is read as a
+job-switching probability. Formal and informal offers arrive at nearly the same rate for
+the employed, $\pi_F = \mPiF$ and $\pi_I = \mPiI$, but formal offers are far scarcer out
+of unemployment, $\pi_F^U = \mPiUF$ against $\pi_I^U = \mPiUI$.
 
 \input{transition_table.tex}
 
@@ -849,53 +881,53 @@ literature \parencite{kaplan2018monetary,auclert2025fiscal}\footnote{ Markup $\m
 is also consistent with the estimates of \textcite{basu1997returns} for US.
 \textcite{de2021quantifying} show that the Brazilian markup is similar to the US.},
 $\kappa = \mKappa$, similar to \textcite{kaplan2018monetary}, and $\kappa_w = \mKappaW$,
-consistent with Caccioli (2026) estimations\footnote{We calculate $\kappa_w$ following
-the standard Calvo formula
-$\kappa_w = \frac{(1+\theta)(1-\bar \beta \theta)}{\theta} \frac{1}{1 + \varepsilon_w \varphi}$,
-with the quarterly wage adjustment probability $1 - \theta = 25.4\%$ from Caccioli
-(2026).}. We set $\Phi = \mPhi$ so that $p^e = d/r = \mPE$ in steady state and $\beta_H$
-so that $A/Y = B/Y + p^e/Y = \mModAGdp$, from ANBIMA data.
+consistent with \textcite{caccioli2026five} estimates\footnote{We calculate $\kappa_w$
+following the standard Calvo formula
+$\kappa_w = \frac{(1-\lambda_w)(1-\bar \beta \lambda_w)}{\lambda_w} \frac{1}{1 + \varepsilon_w \varphi}$,
+with the quarterly wage adjustment probability $1 - \lambda_w = 25.4\%$ from
+\textcite{caccioli2026five}.}. We set $\Phi = \mPhi$ so that $p^e = d/r = \mPE$ in
+steady state and $\beta_H$ so that $A/Y = B/Y + p^e/Y = \mModAGdp$, from ANBIMA data.
 
-Taylor Rule is pretty standard, with $\phi=\mPhiTaylor$ and $r^* = \mRstar$, consistent
-with a $5\%$ annual real interest rate for Brazilian economy \parencite{dos2024natural}.
-Also, we set $\phi_B = \mPhiB$ so that the half-life of the debt is 5 years, slower than
-\textcite{auclert2025fiscal} and consistent with \textcite{campos2019alert}. Wage tax is
-based on the average formal worker contribution, $\tau_\ell = \mTauL$, profit's tax is
-based on the statutory rates for Brazil, IRPJ and CSLL, which are 25\% and 9\%
-respectively, and consumption tax is based on taxes on goods and services,
-$\tau^c = \mTauC$, from Brazilian National Treasury.
+The Taylor Rule is standard, with $\phi=\mPhiTaylor$ and $r^* = \mRstar$, consistent
+with a $5\%$ annual real interest rate for the Brazilian economy
+\parencite{dos2024natural}. Also, we set $\phi_B = \mPhiB$ so that the half-life of the
+debt is 5 years, slower than \textcite{auclert2025fiscal} and consistent with
+\textcite{campos2019alert}. Wage tax is based on the average formal worker contribution,
+$\tau_\ell = \mTauL$, the profit's tax $\tau_d=\mTauD$ is based on the statutory rates
+for Brazil, IRPJ and CSLL, which are 25\% and 9\% respectively, and consumption tax is
+based on taxes on goods and services, $\tau^c = \mTauC$, from Brazilian National
+Treasury.
 
 We calibrated the \textit{Bolsa Família} transfer size $T = \mTr$ to match the
 \textit{Bolsa Família} expenditure as a percentage of the Wage Bill,
-$\text{BF} \cdot T / W$. In order to keep the internal consistency of the model, we
-consider $T$ as the average transfer received only by indivuals in labor force,
-disconsidering children and elderly.
+$\text{BF} \cdot T / W$. To keep the internal consistency of the model, we consider $T$
+as the average transfer received only by individuals in the labor force, excluding
+children and the elderly.
 
-The audit probability for informals $\rho_I = \mRhoI$ is set by an average $2$ years
-time for review, by the CadÚnico regulation. While the entry probability
+The audit probability for informal workers $\rho_I = \mRhoI$ is set to the two-year
+review cycle in the CadÚnico regulation. While the entry probability
 $\lambda = \mLambdaBF$, the threshold $\bar y / y^F = \mYbar$, and the audit probability
 for formals $\rho_F = \mRhoF$ are internally calibrated to match the coverage by sector
-(Table \ref{tab:bf_coverage}). $\bar y$ value is similar to the $35th$ percentile of
-formal income \parencite{ferriere2025heterogeneous}, $y_{35} / y^F = \mDatYThreeFive$,
-and $\rho_F$ is consistent with an average time of $\mModTBFF$ months to lose the
-benefit.
+(Table \ref{tab:bf_coverage}). The value of $\bar y$ is above to the $35$th percentile
+of formal income \parencite{ferriere2025heterogeneous},
+$y_{35} / y^F = \mDatYThreeFive$, and $\rho_F$ is consistent with an average time of
+$\mModTBFF$ months to lose the benefit.
 
 Finally, we internally calibrate parameters using the Simulated Method of Moments (SMM),
 explained in detail in the appendix. We jointly estimate
 $\vartheta = (\mu_I, \sigma_F, \sigma_I, \sigma_e, \rho_e, \beta_L, \omega_I)$ in order
-to match $g(\vartheta) = (\xi,   \Delta_{FI}^y,   \Delta_{IF}^y,   \sigma^y_F,
-  \sigma^y_I,  \rho_4^y,   \text{Gini},   \text{MPC},   \text{HtM-Share})$ to their data
-moments $g_0 = (\mDatXi,   \mDatDwFI,   \mDatDwIF,   \mDatSdF,   \mDatSdI,
-  \mDatAcFour,   \mDatGini,  \mDatMpc,   \mDatHtm)$,  the average wage gap between
-sectors $\xi = \E[y_F]/ \E[y_I]$, the wage differences of switchers
-$\E[\Delta \ln y_t | F\to I] = \Delta_{FI}^y$ and
+to match $g(\vartheta) = (\xi,  \Delta_{FI}^y,  \Delta_{IF}^y,  \sigma^y_F,  \sigma^y_I,
+ \rho_4^y,  \text{Gini},  \text{MPC},  \text{HtM-Share})$ to their data moments
+$g_0 = (\mDatXi,  \mDatDwFI,  \mDatDwIF,  \mDatSdF,  \mDatSdI,  \mDatAcFour,  \mDatGini,
+ \mDatMpc,  \mDatHtm)$,  the average wage gap between sectors $\xi = \E[y_I]/ \E[y_F]$,
+the wage differences of switchers $\E[\Delta \ln y_t | F\to I] = \Delta_{FI}^y$ and
 $\E[\Delta \ln y_t | I\to F] = \Delta_{IF}^y$, the standard deviation of each sector's
 income $\sigma^y_s$, the autocorrelation of wages
 $\rho_4^y := \text{Corr}(\ln y_t, \ln y_{t-4})$, the Wealth Gini Coefficient (from UBS
-Global Report), the income-weighted MPC\footnote{ Income-Weighted MPC is consistent with
-the estimates of \textcite{costa2025fiscal} and \textcite{galveasuncertain}. } and the
-share of Hand-to-Mouth households ($\mDatHtm$). We let some moments untargeted, in order
-to validate our estimation.
+Global Report), the income-weighted MPC\footnote{Income-Weighted MPC is consistent with
+the estimates of \textcite{costa2025fiscal} and \textcite{galveasuncertain}.} and the
+share of Hand-to-Mouth households ($\mDatHtm$). We leave some moments untargeted, in
+order to validate our estimation.
 
 
 %---------------------------------------------------
@@ -1063,21 +1095,10 @@ to validate our estimation.
 %---------------------------------------------------
 \section{Robustness Tests}
 
-% Ideal: just the total stabilization effect across parameters
+\input{dyn_amplification.tex}
 
-\input{dyn_robustness.tex}
-
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=1.0\linewidth]{model/dyn_robustness.png}
-    \caption{Robustness: Dynamics}
-    \label{fig:dyn_robustness}
-\end{figure}
-
-
-Another test would be removing self-employed and unpaid family (Conta Própria and
-Familiar Auxiliar) from informal households in PNAD.
+% Another test would be removing self-employed and unpaid family (Conta Própria and
+% Familiar Auxiliar) from informal households in PNAD.
 
 
 %---------------------------------------------------
@@ -1086,8 +1107,7 @@ Familiar Auxiliar) from informal households in PNAD.
 
 Formality in Brazil also buys Unemployment Insurance and FGTS, which are extra insurance
 advantages for formal workers. This model does not add this feature, so it understates
-the value of formality and therefore overstates the reallocation channel. This is a
-natural extension of this paper.
+the value of formality and therefore overstates the reallocation channel.
 
 Further, job-loss probability is exogenous, while it is likely to be endogenous to the
 business cycle. This is a natural extension of this paper, and it would be interesting
@@ -1124,21 +1144,25 @@ probability.
 % Preference Shocks
 \subsubsection*{Preference Shocks}
 
-As in \textcite{caliendo2019trade}, before deciding, the households receive an offer
-$A\in\{F,I,FI\}$ and drawns a vector $\{\varepsilon^j\}$ over the options
-$j\in\mathcal{S}$, with scale $\sigma_S$\footnote{ $\sigma_S$ governs the smoothness of
-the decision. As $\sigma_S \to 0$ it collapses to the deterministic $\max$.}, and picks
-the option $j$ maximizing $V^j + \varepsilon^j$. This delivers a closed-form expected
-value,
+As in \textcite{caliendo2019trade}, a household draws an offer set $A\in\{F,I,FI\}$ and
+a vector of taste shocks $\{\varepsilon^j\}$ over the options it makes available,
+$j\in\mathcal{S}$, independent and identically distributed mean-zero Gumbel with scale
+$\tilde\sigma_t = \sigma_S V_{a,t}$\footnote{ Scaling by the marginal value of wealth
+keeps the randomness of the sectoral choice from varying mechanically with wealth}, and
+picks the option maximizing $V^j + \varepsilon^j$. $\sigma_S$ governs how smooth the
+decision is\footnote{ As $\sigma_S \to 0$ it collapses to the deterministic $\max$}. The
+acceptance probabilities are then logit,
 \[
 \P^{A}(j) = \frac{\exp\!\left( V^j/\sigma_S \right)}
 {\sum_{k\in\mathcal{S}} \exp\!\left( V^k/\sigma_S \right)},
 \qquad
 \E\!\left[ \max_{j\in\mathcal{S}} \left\{ V^j + \varepsilon^j \right\} \right]
-= \sum_{j\in\mathcal{S}} \P^{A}(j) V^j.\footnote{
-    $\sigma_S$ is scaled by the marginal value of wealth, $V_a$, so that the
-    randomness of the sectoral choice does not vary mechanically with wealth.}
+= \sum_{j\in\mathcal{S}} \P^{A}(j) V^j.
 \]
+
+We take the continuation value to be the choice-probability-weighted average of the
+option values, which drops the taste-shock surplus, to keep the consumption-equivalent
+comparison across economies consistent.
 
 These shocks render the transition a differentiable function, which allows it to be
 linearized when computing the sequence-space Jacobians, as in
@@ -1232,7 +1256,7 @@ Thus, taking $p_{j,t} = P_t$ in equilibrium,
 + \frac{1}{1+r_{t+1}} \theta_p (\pi_{t+1} - \bar \Pi) \pi_{t+1} \frac{Y_{t+1}}{Y_t},
 \]
 where we define the firm's markup as $\mu = \frac{\varepsilon}{\varepsilon-1}$.
-Linearizing around the steady-state $\pi_t = \bar \Pi$,
+Linearizing around the steady state $\pi_t = \bar \Pi$,
 \[
 \ln (1+\pi_t)
 = \frac{\varepsilon}{\theta_p} \left( mc_t - \frac{1}{\mu} \right)
@@ -1247,7 +1271,7 @@ equivalent to \textcite{calvo1983staggered} in first order around zero inflation
 \subsubsection*{Wage Phillips Curve}
 
 We will use the same setting as \textcite{hagedorn2019fiscal}, but considering just the
-formal sector. Assume there is a union that aggregate effective labor input into
+formal sector. Assume there is a union that aggregates effective labor input into
 \[
 h_t = \left(
     \int_0^1 e_{i,t} \theta_{i,t} (h_{i,t})^\frac{\varepsilon_w-1}{\varepsilon_w} \: di 
@@ -1260,8 +1284,8 @@ $\int_0^1 W_{i,t} e_{i,t} \theta_{i,t} h_{i,t} \; di$, implying a demand of
 h_{i,t} = \left( \frac{W_{i,t}}{W_t} \right)^{-\varepsilon_w} h_t.
 \]
 
-The unions set a nominal wage $\hat W_t$ for an effect unit of labor,
-$W_{i,t} = \hat W_t$ to maximize profits subject to
+The unions set a nominal wage $\hat W_t$ for an effective unit of labor,
+$W_{i,t} = \hat W_t$ to maximize the aggregate utility subject to
 \textcite{rotemberg1982monopolistic}'s wage adjustment costs
 \[
 e_{i,t} \theta_{i,t} \frac{\theta_w}{2}
@@ -1283,16 +1307,17 @@ $\int_F d\Lambda_t = F_t$, the size of the formal sector,
 \[
 \theta_w (\pi_t^w - \bar \Pi^w) \pi_t^w
 = \varepsilon_w \left[ v'(h_t)
-- \frac{\varepsilon_w-1}{\varepsilon_w} \frac{(1-\tau_\ell) w_t}{1+\tau^c_t} \Lambda_t^F \right]
+- \frac{\varepsilon_w-1}{\varepsilon_w} \frac{(1-\tau_\ell) w_t}{1+\tau^c_t} \Omega_t^F \right]
 + \bar \beta \theta_w (\pi_{t+1}^w - \bar \Pi^w) \pi_{t+1}^w \frac{h_{t+1}}{h_t},
 \]
-where $\Lambda_t^F = \int_F e_{i,t} \theta_{i,t} u'(c_{i,t}) d\Lambda_t / F_t$. We can
+where $\Omega_t^F = \int_F e_{i,t} \theta_{i,t} u'(c_{i,t}) d\Lambda_t / F_t$ is
+effective labor averaged over formal workers and weighted by marginal utility. We can
 linearize around the steady state $\pi_t^w = \bar \Pi^w$ and take $h_{t+1} = h_t$, since
-there is no population nor technological growth. Thus,
+there is neither population nor technological growth. Thus,
 \[
 \ln (1+\pi_t^w)
 = \frac{\varepsilon_w}{\theta_w}
-\left[ v'(h_t) - \frac{(1-\tau_\ell) w_t}{1+\tau^c_t} \Lambda_t^F
+\left[ v'(h_t) - \frac{(1-\tau_\ell) w_t}{1+\tau^c_t} \Omega_t^F
 \frac{\varepsilon_w-1}{\varepsilon_w} \right] + \bar \beta \ln (1+\pi_{t+1}^w).
 \]
 
@@ -1303,63 +1328,27 @@ $\mu_w = \varepsilon_w/(\varepsilon_w-1)$, the wage Phillips curve is
 = \kappa_w \left[ \psi \cdot h_t^{1/\varphi}
 - \frac{(1-\tau_\ell) w_t}{(1+\tau^c_t)\mu_w F_t}
     \int_F e_{i,t} \theta_{i,t} u'(c_{i,t}) d\Lambda_t \right]
-+ \bar \beta_F \ln (1+\pi_{t+1}^w),
++ \bar \beta_F \ln (1+\pi_{t+1}^w).
 \]
 
 At the same time, the informal union's problem is exactly the same, but without a wage
 tax. Assuming a different adjustment cost $\theta_w^I$, the wage Phillips curve for
 informal wage is
 \[
-\ln (1+\pi_t^w)
+\ln (1+\pi_t^{w_I})
 = \kappa_w^I \left[ \psi \cdot \left( h_t^I \right)^{1/\varphi}
 - \frac{w_t^I}{(1+\tau^c_t) \mu_w I_t}
     \int_I e_{i,t} \theta_{i,t} u'(c_{i,t}) d\Lambda_t \right]
-+ \bar \beta_I \ln (1+\pi_{t+1}^w),
++ \bar \beta_I \ln (1+\pi_{t+1}^{w_I}).
 \]
 
 
 %---------------------------------------------------
 % Computational Appendix
 \subsubsection*{Computational Appendix}
-
-% Data Appendix
-
-% \input{bf_size.tex}
-
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.8\linewidth]{data/shares_timeseries.png}
-%     \caption{Share of Formal, Informal, and Unemployed Households}
-%     \label{fig:shares_timeseries}
-% \end{figure}
-
-
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=1.0\linewidth]{data/transition_timeseries.png}
-%     \caption{Sector Transitions over time}
-%     \label{fig:transition_timeseries}
-% \end{figure}
-
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.9\linewidth]{data/calibration_timeseries.png}
-%     \caption{Wage and Worked Hours for each Sector}
-%     \label{fig:calibration_timeseries}
-% \end{figure}
-
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.9\linewidth]{data/bf_wage.png}
-%     \caption{Wage Distribution by Benefit Status}
-%     \label{fig:bf_wage}
-% \end{figure}
-
-
-
 We solve the model by Sequence-Space Jacobian \parencite{auclert2021using}. The
 household problem is solved by the endogenous grid method over $n_A$ assets and
-$n_E \times n_\theta$ productivity nodes. Around it,the steady state iterates on the
+$n_E \times n_\theta$ productivity nodes. Around it, the steady state iterates on the
 full transition matrix $\Pi$: (i) guess $\Pi$, (ii) solve the household problem, (iii)
 read $V$ and $V_a$, (iv) rebuild $\Pi$ from the choice probabilities implied by the
 preference shocks, then (v) repeat until it falls below tolerance. Within every
@@ -1371,16 +1360,16 @@ Regarding the Simulated Method of Moments (SMM), we search over $\vartheta$ usin
 Nelder–Mead algorithm from multiple quasi-random starts, each one on a coarse solution
 grid $n_A=50$ and $n_E=11$. The best start is re-scored on the full grid, then refined
 one block at a time ($\mu_I$, wage dispersion, and wealth), and finally polished jointly
-over all seven parameters. The estimates solves
+over all seven parameters. The estimator solves
 \[
 \hat\vartheta = \arg\min\ \left[g(\vartheta) - g_0\right]' W \left[g(\vartheta) - g_0\right],
 \qquad \text{with } W = S^{-1}, S = \mathrm{diag}(\hat{\sigma}^2_m + \underline{\sigma}^2),
 \]
 where $\underline{\sigma} = 0.05$ is a specification floor.
 
-The dispersion of the sectoral taste shocks, $\sigma_S = 0.70$, is set outside the
+The dispersion of the sectoral taste shocks, $\sigma_S = \mSig$, is set outside the
 estimator. The objective is close to flat in it over $[0.4,0.7]$. We fix it by an
-economic restriction instead. At $\sigma_S = 0.70$ the informal arrival rate is
+economic restriction instead. At $\sigma_S = \mSig$ the informal arrival rate is
 essentially the same for an employed and an unemployed worker, $\pi_I \approx \pi_I^U$,
 which is what it means for informal work to be available on demand.
 
@@ -1388,9 +1377,9 @@ The cross-section moments are uninformative about $\mu_I$, so we identify it fro
 matched panel. A switcher carries the same persistent component $e$ across the move and
 draws a new sector-specific $\theta$, so the two conditional wage changes
 $\Delta^y_{FI}$ and $\Delta^y_{IF}$ jointly identify $\mu_I$. The estimated $\mu_I$ is
-indistinct from $0$, which indicates that the wage gap $\xi=\mDatXi$ is composition, not
-technology. That is also the standard finding in the Brazilian fixed-effects literature
-\parencite{bargain2011earnings}.
+indistinguishable from $0$, which indicates that the wage gap $\xi=\mDatXi$ is
+composition, not technology. That is also the standard finding in the Brazilian
+fixed-effects literature \parencite{bargain2011earnings}.
 
 Further, the model is barely over-identified, so the Hansen $J$ statistic is not a test
 but a diagnostic. The standard errors are scaled by $\sqrt{J/\mathrm{df}}$, so that the
@@ -1404,42 +1393,77 @@ common feature of HANK models. The model also misses the top of the income distr
 which is consistent with the fact that the model does not include capital income, which
 is concentrated in the top of the distribution. In addition, the formal wage
 distribution misses the bottom because the model does not include the minimum wage.
-However, in the overall, the model replicates the key features of the data.
+However, overall, the model replicates the key features of the data.
 
 \input{moments.tex}
 
 
 
+%---------------------------------------------------
+% Data Appendix
+\subsubsection*{Data Appendix and Other Results}
 
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=1\linewidth]{model/consump_policy.png}
-%     \caption{Steady-State Consumption Policy Function}
-%     \label{fig:consump_policy}
-% \end{figure}
+\input{bf_size.tex}
 
-
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.9\linewidth]{model/impc.png}
-%     \caption{iMPC: Partial Equilibrium Profile}
-%     \label{fig:impc}
-% \end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{data/shares_timeseries.png}
+    \caption{Share of Formal, Informal, and Unemployed Households}
+    \label{fig:shares_timeseries}
+\end{figure}
 
 
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=1\linewidth]{model/irfm_anticipated.png}
-%     \caption{Response to a $+1.0\ p.p.$ increase in $i$: Instant vs Anticipated}
-%     \label{fig:irfm_anticipated}
-% \end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{data/transition_timeseries.png}
+    \caption{Sector Transitions over time}
+    \label{fig:transition_timeseries}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{data/calibration_timeseries.png}
+    \caption{Wage and Worked Hours for each Sector}
+    \label{fig:calibration_timeseries}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{data/bf_wage.png}
+    \caption{Wage Distribution by Benefit Status}
+    \label{fig:bf_wage}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{model/consump_policy.png}
+    \caption{Steady-State Consumption Policy Function}
+    \label{fig:consump_policy}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{model/impc.png}
+    \caption{iMPC: Partial Equilibrium Profile}
+    \label{fig:impc}
+\end{figure}
 
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1.0\linewidth]{model/irfm_G.png}
-    \caption{Response to a $+1.0\ p.p.$ increase in $i$: Financed by Non-Distorsive $G$}
+    \caption{Response to a $+1.0\ p.p.$ increase in $i$: Financed by Non-Distortionary $G$}
     \label{fig:irfm_G}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{model/irfm_anticipated.png}
+    \caption{Response to a $+1.0\ p.p.$ increase in $i$: Instant vs Anticipated}
+    \label{fig:irfm_anticipated}
 \end{figure}
 
 
@@ -1455,6 +1479,17 @@ However, in the overall, the model replicates the key features of the data.
 
 \input{robustness.tex}
 \input{robustness_bf.tex}
+
+\input{dyn_robustness.tex}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{model/dyn_robustness.png}
+    \caption{Robustness: Dynamics}
+    \label{fig:dyn_robustness}
+\end{figure}
+
 
 
 \end{document}

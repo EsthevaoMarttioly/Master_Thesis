@@ -711,7 +711,7 @@ def cumulative_response_table(irf_benef, irf_full, irf_nobf=None, irf_lab=None,
         for h in horizons:
             i = min(h, len(cf)) - 1                         # guard h > T
             blocks.append((h, cb[i], cf[i], cf[i] - cb[i]) if irf_lab is None else
-                          (h, cn[i], lf[i] - cn[i], cb[i] - lb[i],
+                          (h, cn[i], cb[i] - lb[i], lf[i] - cn[i],
                            (cf[i] - cb[i]) - (lf[i] - lb[i]), cf[i]))
         if rows:
             rows.append('\\midrule')
@@ -719,7 +719,7 @@ def cumulative_response_table(irf_benef, irf_full, irf_nobf=None, irf_lab=None,
                  for j, b in enumerate(blocks)]
 
     names = [CHANNEL[k] for k in (('benef', 'full', 'realloc') if irf_lab is None else
-                                  ('direct', 'labor', 'benef', 'realloc', 'full'))]
+                                  ('direct', 'benef', 'labor', 'realloc', 'full'))]
     return _tex_table([' & '.join(['Variable', 'Horizon'] + names)], rows,
                       f'Cumulative Response (\\%), Shock in ${shock}$', label,
                       'lc' + 'c' * len(names), savepath=savepath)

@@ -66,10 +66,10 @@ plot_bf_comparison(ss, ss_nobf, savepath=f'{figures}bf_comparison.png')
 # Dynamics
 T   = 100                                           # Solve horizon
 di0 = 1.0 / 400
-di  = ar1(di0,  0.50, T)                            # i:       Tightening, +1pps
+di  = ar1(di0,   0.50, T)                           # i:       Tightening, +1pps
 dZ  = ar1(-0.01, 0.50, T, level=ss['Z'])            # Z:       Formal Productivity,   -1%
 dD  = ar1(0.20,  0.50, T, level=ss['delta_F'])      # delta_F: Formal Layoffs,       +20%
-dTr = ar1(0.10,  0.90, T, level=ss['Tr'])           # Tr:      +10%, with rho = 0.9
+dTr = ar1(0.10,  0.70, T, level=ss['Tr'])           # Tr:      +10%, with rho = 0.7
 di_ant = {d: ar1(di0, 0.50, T, delay=d) for d in (1, 4, 8)}
 
 hank = create_model([hh.remap({'r': 'ra'}), firm_formal, firm_informal,
@@ -90,7 +90,7 @@ tgt_tax = ['gov_budget', 'nkpc', 'wage_nkpc', 'labor_mkt',  'wage_nkpc_I', 'asse
 var     = ['tau_c', 'C', 'Y', 'Y_I', 'h_I', 'h_F', 'I', 'U', 'BF', 'pi', 'w', 'r']
 
 
-## Monetary (i) and Productivity (Z) Shocks
+## Shocks
 build_irfs  = irf_builder(hank, dyn, calibration, unk_tax, tgt_tax, var)
 build_nobf  = irf_builder(hank, dyn_nobf, calib_nobf, unk_tax, tgt_tax, var)
 build_compl = irf_builder(hank, dyn_compl, calib_compl, unk_tax, tgt_tax, var)
@@ -108,7 +108,7 @@ cases = {'irfm_bf'    : (build_irfs,  'rstar',   di, dict()),
          'irfD_bf'    : (build_irfs,  'delta_F', dD, dict()),
          'irfD_nobf'  : (build_nobf,  'delta_F', dD, dict(split=False)),
          'irfD_compl' : (build_compl, 'delta_F', dD, dict(split=False)),
-         'irfD_lab'   : (build_lab,   'delta_F', dD, dict()),}
+         'irfD_lab'   : (build_lab,   'delta_F', dD, dict())}
 
 irfs = solve_cases(cases, path='output/smm/irfs.pkl')
 
@@ -118,69 +118,53 @@ irfm_bf, irfm_nobf, irfm_compl, irfm_lab, irfz_bf, irfz_nobf, irfz_compl, irfz_l
 
 
 # ---------------------------------------------------------------------------
-# Monetary Shock - Graphics
-plot_irf({'With BF (Total)': irfm_bf['full'], 'With BF (Benefit)': irfm_bf['benef'],
+# Monetary Shock
+plot_irf({'With BF': irfm_bf['full'], 'No BF, Same Share': irfm_lab['full'],
           'Without BF': irfm_nobf}, savepath=f'{figures}irfm_bf_vs_nobf.png')
-
-
-plot_irf_decomposition(irfm_bf['benef'], irfm_bf['full'],
-                       savepath=f'{figures}irfm_decomposition.png')
-
-
-plot_irf_decomposition(irfm_lab['full'], irfm_bf['full'], labels=('No BF, Same Share', 'With BF', 'Benefit + Reallocation'),
-                       savepath=f'{figures}irfm_same_share.png')
 
 
 plot_irf({'With BF': irfm_bf['full'], 'Total Compliance': irfm_compl,
           'Without BF': irfm_nobf}, savepath=f'{figures}irfm_compliance.png')
 
 
-cumulative_response_table(irfm_bf['benef'], irfm_bf['full'], irfm_nobf, irfm_lab,
-                          savepath=f'{tables}monetary_cumulative.tex')
+cumulative_response_table(irfm_bf['benef'], irfm_bf['full'], irfm_nobf,
+                          irfm_lab, savepath=f'{tables}monetary_cumulative.tex')
 
 
-# Productivity Shock - Graphics
+# Productivity Shock
 Z_title = r'Productivity Shock (-1%), $\rho=0.5$'
 Z_vars = ('C', 'Y', 'Y_I', 'I', 'U', 'BF', 'pi', 'w')
-plot_irf({'With BF (Total)': irfz_bf['full'], 'With BF (Benefit)': irfz_bf['benef'],
-          'Without BF': irfz_nobf}, variables=Z_vars, title=Z_title, savepath=f'{figures}irfz_bf_vs_nobf.png')
+plot_irf({'With BF': irfz_bf['full'], 'No BF, Same Share': irfz_lab['full'],
+          'Without BF': irfz_nobf}, variables=Z_vars, title=Z_title,
+          savepath=f'{figures}irfz_bf_vs_nobf.png')
 
 
-plot_irf_decomposition(irfz_bf['benef'], irfz_bf['full'], variables=Z_vars,
-                       title=Z_title, savepath=f'{figures}irfz_decomposition.png')
+plot_irf({'With BF': irfz_bf['full'], 'Total Compliance': irfz_compl,
+          'Without BF': irfz_nobf}, variables=Z_vars,
+          title=Z_title, savepath=f'{figures}irfz_compliance.png')
 
 
-plot_irf_decomposition(irfz_lab['full'], irfz_bf['full'], labels=('No BF, Same Share', 'With BF', 'Benefit + Reallocation'),
-                       variables=Z_vars, title=Z_title, savepath=f'{figures}irfz_same_share.png')
+cumulative_response_table(irfz_bf['benef'], irfz_bf['full'], irfz_nobf, irfz_lab,
+                          shock='Z', label='tab:productivity_cumulative',
+                          savepath=f'{tables}productivity_cumulative.tex')
 
 
-plot_irf({'With BF': irfz_bf['full'], 'Total Compliance': irfz_compl, 'Without BF': irfz_nobf},
-         variables=Z_vars, title=Z_title, savepath=f'{figures}irfz_compliance.png')
-
-
-cumulative_response_table(irfz_bf['benef'], irfz_bf['full'], irfz_nobf, irfz_lab, shock='Z',
-                          savepath=f'{tables}productivity_cumulative.tex',
-                          label='tab:productivity_cumulative')
-
-
-# Unemployment Shock - Graphics
+# Unemployment Shock
 D_title = r'Separation Shock (+20%), $\rho=0.5$'
-plot_irf({'With BF (Total)': irfD_bf['full'], 'With BF (Benefit)': irfD_bf['benef'],
-          'Without BF': irfD_nobf}, variables=Z_vars, title=D_title, savepath=f'{figures}irfD_bf_vs_nobf.png')
+plot_irf({'With BF': irfD_bf['full'], 'No BF, Same Share': irfD_lab['full'],
+          'Without BF': irfD_nobf}, variables=Z_vars, title=D_title,
+          savepath=f'{figures}irfD_bf_vs_nobf.png')
 
 
-plot_irf_decomposition(irfD_lab['full'], irfD_bf['full'], variables=Z_vars,
-                       labels=('No BF, Same Share', 'With BF', 'Benefit + Reallocation'),
-                       title=D_title, savepath=f'{figures}irfD_same_share.png')
+plot_irf({'With BF': irfD_bf['full'], 'Total Compliance': irfD_compl,
+          'Without BF': irfD_nobf}, variables=Z_vars,
+          title=D_title, savepath=f'{figures}irfD_compliance.png')
 
 
-plot_irf({'With BF': irfD_bf['full'], 'Total Compliance': irfD_compl, 'Without BF': irfD_nobf},
-         variables=Z_vars, title=D_title, savepath=f'{figures}irfD_compliance.png')
-
-
-cumulative_response_table(irfD_bf['benef'], irfD_bf['full'], irfD_nobf, irfD_lab, variables=('C', 'Y', 'U'),
-                          shock=r'\delta_F', savepath=f'{tables}separation_cumulative.tex',
-                          label='tab:separation_cumulative')
+cumulative_response_table(irfD_bf['benef'], irfD_bf['full'], irfD_nobf, irfD_lab,
+                          variables=('C', 'Y', 'U'), shock=r'\delta_F',
+                          label='tab:separation_cumulative',
+                          savepath=f'{tables}separation_cumulative.tex')
 
 
 
@@ -197,41 +181,47 @@ G_dict = dict(unk=unk_G, targ=tgt_tax, v=var_G)
 
 
 cases_others = {
-    'irf_tr'      : (build_irfs,  'Tr',    dTr, dict(debt_dict, gpi=0.6, adapt=False)),
-    'irf_tax'     : (build_irfs,  'Tr',    dTr, dict(split=False)),
-    'irfm_G'      : (build_irfs,  'rstar', di,  dict(G_dict, split=False)),
-    'irfm_G_nobf' : (build_nobf,  'rstar', di,  dict(G_dict, split=False)),
-    **{f'irfm_ant{d}': (build_irfs, 'rstar', dZ, dict(split=False)) for d, dZ in di_ant.items()}
+    'irf_tr'         : (build_irfs, 'Tr',    dTr, dict(debt_dict, gpi=0.6, adapt=False)),
+    'irf_tax'        : (build_irfs, 'Tr',    dTr, dict()),
+    'irf_G'          : (build_irfs, 'Tr',    dTr, dict(G_dict, split=False)),
+    'irfm_G_bf'      : (build_irfs, 'rstar', di,  dict(G_dict)),
+    'irfm_G_nobf'    : (build_nobf, 'rstar', di,  dict(G_dict, split=False)),
+    'irfm_G_lab'     : (build_lab,  'rstar', di,  dict(G_dict)),
+    **{f'irfm_ant{d}': (build_irfs, 'rstar', dZ,  dict(split=False)) for d, dZ in di_ant.items()}
 }
 
 irfs = solve_cases(cases_others, path='output/smm/irfs_others.pkl')
 
-irf_tr, irf_tax, irfm_G, irfm_G_nobf = (irfs[k] for k in list(cases_others)[:4])
+irf_tr, irf_tax, irf_G, irfm_G_bf, irfm_G_nobf, irfm_G_lab =\
+      (irfs[k] for k in list(cases_others)[:6])
 irfm_ant = {d: irfs[f'irfm_ant{d}'] for d in di_ant}
 
 
 
 # ---------------------------------------------------------------------------
-# Graphics
-Tr_title = r'Transfer Shock (+10%), $\rho=0.9$'
-plot_irf_decomposition(irf_tr['benef'], irf_tr['full'], T_plot=40,
-                       title=Tr_title, savepath=f'{figures}irf_decomposition.png')
+# Transfer Shock
+plot_irf_tr(irf_tr, irf_tax['full'], irf_G, T_plot=40,
+            title=r'Transfer Shock (+10%), $\rho=0.7$', savepath=f'{figures}irf_tr.png')
 
 
-plot_irf_financing({'Debt-Financed': irf_tr['full'], 'Tax-Financed': irf_tax},
-                   T_plot=40, title=Tr_title, savepath=f'{figures}irf_financing.png')
+cumulative_response_table(irf_tr['benef'], irf_tr['full'],
+                          shock='Tr', label='tab:cumulative_response',
+                          savepath=f'{tables}cumulative_response.tex')
 
 
-cumulative_response_table(irf_tr['benef'], irf_tr['full'], shock='Tr',
-                          savepath=f'{tables}cumulative_response.tex', label='tab:cumulative_response')
+# Other Monetary Grapics
+plot_irf({'Unanticipated': irfm_bf['full'],
+          **{f'{d}q ahead': v for d, v in irfm_ant.items()}},
+         savepath=f'{figures}irfm_anticipated.png')
 
 
-plot_irf_financing({'Tax-Financed': irfm_bf['full'], 'Zero-Distortion': irfm_G,
+plot_irf_financing({'Tax-Financed': irfm_bf['full'], 'G-Financed': irfm_G_bf['full'],
                     'Without BF': irfm_G_nobf}, savepath=f'{figures}irfm_G.png')
 
 
-plot_irf({'Unanticipated': irfm_bf['full'],
-          **{f'{d}q ahead': v for d, v in irfm_ant.items()}}, savepath=f'{figures}irfm_anticipated.png')
+cumulative_response_table(irfm_G_bf['benef'], irfm_G_bf['full'], irfm_G_nobf, irfm_G_lab,
+                          caption=r'Cumulative Response (\%), Shock in $i$: Lump-Sum Financed',
+                          label='tab:monetary_cumulative_G', savepath=f'{tables}monetary_cumulative_G.tex')
 
 
 

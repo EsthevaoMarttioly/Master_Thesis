@@ -455,8 +455,11 @@ cal_lab    = c(h_F = "Formal, usual weekly hours",
 
 
 mytheme = theme(legend.position = "bottom",
-                plot.title = element_text(size = 12, face = "bold"),
-                plot.subtitle = element_text(size = 10),
+                legend.key = element_blank(),
+                legend.background = element_blank(),
+                legend.text = element_text(size = 12),
+                axis.title = element_text(size = 12),
+                strip.text = element_text(size = 11),
                 panel.background = element_rect(fill = "transparent", colour = "black",
                                                 linewidth = 0.5, linetype = "solid"),
                 panel.grid.major.y = element_line(colour = "grey", linewidth = 0.5),
@@ -464,12 +467,16 @@ mytheme = theme(legend.position = "bottom",
                 panel.grid = element_line(colour = "grey98"),
                 panel.grid.major.x = element_line(colour = "transparent"),
                 panel.grid.minor.x = element_line(colour = "transparent"),
-                axis.text = element_text(colour = "black", size = 9),
-                strip.background = element_rect(fill = pal[6], colour = "black"),
-                strip.text = element_text(colour = "black", size = 9))
+                axis.text = element_text(colour = "black", size = 11),
+                strip.background = element_rect(fill = pal[6], colour = "black"))
+
+DENS     = 1e5          # rescale so the axis reads in % of mass per R$ 1,000.
+dens_lab = expression(paste("Density (% per R$", phantom(.), "1,000)"))
+sect_lab = c(F = "Formal", I = "Informal")
+state_lab = c(F = "Formal", I = "Informal", U = "Unemployed")
 
 save_fig = function(g, name, h = 5) ggsave(paste0("output/figures/data/", name, ".png"),
-                                           g, width = 8, height = h, dpi = 150)
+                                           g, width = 8, height = h, dpi = 2400 / 8)
 
 # Table for Latex.
 esc = function(x) gsub("([$_%&#])", "\\\\\\1", x)
@@ -487,13 +494,12 @@ save_tex = function(d, name, caption, label, rows = esc(rownames(d))) {
 
 
 # ---- Graphics -------------------------------------------------------------
-g = ggplot(wage_dist, aes(wage, 100 * y, colour = group)) +
+g = ggplot(wage_dist, aes(wage, DENS * y, colour = group)) +
   geom_line(linewidth = 1.2) + mytheme +
   geom_vline(xintercept = mw, color = "black", linetype = "dashed", linewidth = 0.8) +
-  scale_colour_manual(values = col_sector) +
+  scale_colour_manual(values = col_sector, labels = sect_lab) +
   coord_cartesian(xlim = c(0, xmax)) +
-  labs(title = paste("PNAD", year, "- Wage Distribution by Sector"),
-       x = "Monthly Wage (R$)", y = "Density (%)", colour = "")
+  labs(x = "Monthly Wage (R$)", y = dens_lab, colour = "")
 save_fig(g, "wage_distribution")
 
 
@@ -508,36 +514,31 @@ if (hourswage) {
     geom_smooth(method = "loess", span = 0.6, se = FALSE, linewidth = 1.3) + mytheme +
     geom_vline(xintercept = mw, color = "black", linetype = "dashed", linewidth = 0.8) +
     scale_x_log10() + scale_colour_manual(values = col_sector, name = NULL,
-                                          labels = c(F = "Formal", I = "Informal")) +
-    labs(title = "Hours and Earnings by Sector",
-        subtitle = "Weighted sample; loess by sector. Dashed line: minimum wage",
-        x = "Monthly Wage (R$, nominal, log scale)",
-        y = "Usual Weekly Hours")
+                                          labels = sect_lab) +
+    labs(x = "Monthly Wage (R$, log scale)", y = "Usual Weekly Hours")
   save_fig(g, "hours_wage")
 }
 
 
-g = ggplot(bf_wage_dist, aes(wage, 100 * y, colour = group, fill = group)) +
+g = ggplot(bf_wage_dist, aes(wage, DENS * y, colour = group, fill = group)) +
   geom_area(alpha = 0.25, position = "identity") +
   geom_line(linewidth = 1) + mytheme +
   geom_vline(xintercept = mw, color = "black", linetype = "dashed", linewidth = 0.8) +
   scale_colour_manual(values = col_bf) +
   scale_fill_manual(values = col_bf) +
   coord_cartesian(xlim = c(0, xmax)) +
-  labs(title = paste("PNAD", year, "- Wage Distribution by BF"),
-       x = "Monthly Wage (R$)", y = "Density (%)", colour = "", fill = "")
+  labs(x = "Monthly Wage (R$)", y = dens_lab, colour = "", fill = "")
 save_fig(g, "bf_wage")
 
 
-g = ggplot(wage_pc_dist, aes(wage, 100 * y, colour = group)) +
+g = ggplot(wage_pc_dist, aes(wage, DENS * y, colour = group)) +
   geom_line(linewidth = 1.2) + mytheme +
   geom_vline(xintercept = bf_line, color = "black", linetype = "dashed", linewidth = 0.8) +
   annotate("text", x = bf_line, y = 0, hjust = -0.1, vjust = -0.5, size = 3,
            label = c(paste0("R$ ", bf_line[1]), paste0("R$ ", bf_line[2]), paste0("R$ ", bf_line[3]))) +
-  scale_colour_manual(values = col_sector) +
+  scale_colour_manual(values = col_sector, labels = sect_lab) +
   coord_cartesian(xlim = c(0, 3000)) +
-  labs(title = paste("PNAD", year, "- Household Labor Income per Capita, by Status (Only Beneficiaries)"),
-       x = "Monthly Household Income per Capita (R$)", y = "Density (%)", colour = "")
+  labs(x = "Monthly Household Income per Capita (R$)", y = dens_lab, colour = "")
 save_fig(g, "bf_eligibility")
 
 
@@ -547,8 +548,7 @@ g = ggplot(cov_wage, aes(wage, 100 * y)) +
   geom_vline(xintercept = mw, color = "black", linetype = "dashed", linewidth = 0.8) +
   facet_wrap(~group) +
   coord_cartesian(xlim = c(0, xmax)) +
-  labs(title = paste("PNAD", year, "- Population receiving BF, by Wage and Status"),
-       x = "Monthly Wage (R$)", y = "Share receiving BF (%)")
+  labs(x = "Monthly Wage (R$)", y = "Share receiving BF (%)")
 save_fig(g, "bf_coverage_by_wage")
 
 
@@ -561,26 +561,25 @@ history = (if (quarter) full_dataset else
 tbreaks = seq(floor(min(history$t)), ceiling(max(history$t)), by = 2)
 
 # 100% stacked area over time
-area_ts = function(d, breaks, title, x_lab, y_lab, fill_lab = "", labels = NULL) {
+area_ts = function(d, breaks, x_lab, y_lab, fill_lab = "", labels = NULL) {
   g = ggplot(d, aes(x, y, fill = group)) +
     geom_area(position = "fill", colour = NA) + mytheme +
-    scale_fill_manual(values = col_state) +
+    scale_fill_manual(values = col_state, labels = state_lab) +
     scale_x_continuous(breaks = breaks, expand = c(0, 0)) +
     scale_y_continuous(labels = scales::percent, expand = c(0, 0)) +
-    labs(title = title, x = x_lab, y = y_lab, fill = fill_lab)
+    labs(x = x_lab, y = y_lab, fill = fill_lab)
   if (!"panel" %in% names(d)) g else g + facet_wrap(~panel, labeller = as_labeller(labels))
 }
 
 save_fig(area_ts(transmute(th, x = y0, y = p, group = s1, panel = s0),
-                 seq(min(th$y0), max(th$y0), by = 3),
-                 "Sector Transition Rates over Time", "Origin Year",
+                 seq(min(th$y0), max(th$y0), by = 3), "Origin Year",
                  "Destination Share", "To",
                  c(F = "From Formal", I = "From Informal", U = "From Unemployed")),
          "transition_timeseries")
 
 save_fig(area_ts(history %>% filter(Information %in% S) %>%
                    transmute(x = t, y = value, group = Information),
-                 tbreaks, "Sector Shares over Time (PNAD)", "Year", "Share of Labor Force"),
+                 tbreaks, "Year", "Share of Labor Force"),
          "shares_timeseries")
 
 cal = history %>% filter(Information %in% names(cal_lab)) %>%
@@ -592,7 +591,7 @@ g = ggplot(cal, aes(t, value, colour = Information)) +
              labeller = as_labeller(cal_lab)) +
   scale_colour_manual(values = col_cal, guide = "none") +
   scale_x_continuous(breaks = tbreaks) +
-  labs(title = "Labor Moments over Time (PNAD)", x = "Year", y = NULL)
+  labs(x = "Year", y = NULL)
 save_fig(g, "calibration_timeseries", h = 6)
 
 print(paste("Calculate results (graphics and tables) in",

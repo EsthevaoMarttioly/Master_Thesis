@@ -35,7 +35,7 @@ COLORS = {
     'I'     : COL4,        # Informal Employment
     'U'     : COL2,        # Unemployed
     'full'  : COL1,        # Full Channel
-    'benef': COL4,         # Benefit Channel
+    'benef' : COL4,         # Benefit Channel
 }
 
 LABELS = {
@@ -70,16 +70,15 @@ LABELS = {
     'Wealth Gini'      : r'Wealth Gini',
     'Bottom 50%'       : r'Bottom 50\%',
     'Top 10%'          : r'Top 10\%',
-    'BF Spending / GDP': r'BF Spending / GDP',
     'Welfare E[V]'     : r'Welfare, CEV',
     'Tr / y_F'         : r'$T/y^F$',
 }
 
-CHANNEL = {'benef': 'Benefit', 'full': 'Total', 'labor': 'Labor', 'direct': 'Direct',
-           'realloc': 'Reallocation', 'compl': 'Total Compliance'}
+CHANNEL = {'benef': 'Benefit', 'full': 'Total', 'labor': 'Labor',
+           'direct': 'Direct', 'realloc': 'Reallocation'}
 
 SHORT = {'Informal Share': r'$\alpha_I$', 'Unemployed Share': r'$\alpha_U$',
-         'xi': r'$w_I/w_F$', 'HtM': 'HtM', 'Wealth Gini': 'Gini'}
+         'xi': r'$\xi$', 'HtM': 'HtM', 'Wealth Gini': 'Gini'}
 
 plt.rcParams.update({'font.size'        : 10,
                      'axes.spines.top'  : False,
@@ -115,7 +114,9 @@ def _axis(ax, xlabel=None, ylabel=None, title=None,
 def _save_or_show(fig, savepath):
     plt.tight_layout()
     if savepath is None: plt.show()
-    else: fig.savefig(savepath, dpi=150, bbox_inches='tight'); plt.close(fig)
+    else:                                                   # fixed width, so every figure
+        dpi = 2400 / fig.get_size_inches()[0]             # prints at the same resolution
+        fig.savefig(savepath, dpi=dpi, bbox_inches='tight'); plt.close(fig)
 
 
 def _tex_table(head, rows, caption, label, colspec, size=r'\small', savepath=None, note=None):
@@ -229,14 +230,6 @@ def _wealth_share(D, ag, n_q):
     return (w * ag[:, None]).sum(0) / (m * ag).sum()
 
 
-def _bar_panel(ax, left, height, width, xlabel, title, vlines=(), xlim=None):
-    # PDF Panel: Weighted Histogram + Labelled Vertical Markers.
-    ax.bar(left, 100 * height, width=width, color=COL1, alpha=0.7, align='edge')
-    for xv, lab, col, ls in vlines:
-        ax.axvline(xv, color=col, ls=ls, label=lab)
-    _axis(ax, xlabel=xlabel, ylabel='Households (%)', title=title, xlim=xlim, legend=bool(vlines))
-
-
 # ---- Graphs ---------------------------------------------------------------
 def _lorenz_panel(ax, pop, share, emp, emp_label, kind, ref=None):
     # Lorenz Panel: Model vs Data, Gini in the legend, Top Shares in a box.
@@ -314,12 +307,10 @@ def plot_income_distribution(ss, bins=21, lim=3.0, savepath=None):
     _save_or_show(fig, savepath)
 
 
-def plot_wealth_distribution(ss, asset_max=51, income_bins=41, savepath=None):
-    # 2x2: Wealth and Income, each as a PDF and a Lorenz curve.
+def plot_wealth_distribution(ss, savepath=None):
+    # Lorenz curves of Wealth and Income, model vs data.
     h = _hh(ss)
-    D, a_grid = h['D'], h['a_grid']
-
-    a_dist = D.sum(0)
+    D = h['D']
     aL_pop, aL_share = _lorenz(ss)
 
     # Earnings + Transfers, as in PNAD
@@ -328,11 +319,6 @@ def plot_wealth_distribution(ss, asset_max=51, income_bins=41, savepath=None):
     o = np.argsort(y); ys, ms = y[o], m[o]
     yL_pop   = np.concatenate([[0], np.cumsum(ms) / ms.sum()])
     yL_share = np.concatenate([[0], np.cumsum(ms * ys) / np.sum(ms * ys)])
-
-    edges = np.linspace(y.min(), y.max(), income_bins)
-    y_hist, _ = np.histogram(y, bins=edges, weights=m)
-
-    fig, axes = plt.subplots(2, 2, figsize=(12, 8))
 
     # PNAD Lorenz
     d = pd.read_csv(inc_path)
@@ -343,21 +329,11 @@ def plot_wealth_distribution(ss, asset_max=51, income_bins=41, savepath=None):
     pop, inc = np.cumsum(f), np.cumsum(f * x)
     pnad_lorenz = np.column_stack([pop / pop[-1], inc / inc[-1]])
 
-    # HtM: liquid wealth under a month of mean formal earnings
-    thr = float(ss['N_F']) / float(ss['F']) / 3
-    htm = float(a_dist[a_grid <= thr].sum())
-    n_b = max(int(np.searchsorted(a_grid, 2.5 * thr)) + 1, asset_max)
-    _bar_panel(axes[0, 0], a_grid[:n_b], a_dist[:n_b],
-               np.diff(np.append(a_grid[:n_b], a_grid[n_b])),
-               'Assets $a$', 'Wealth Distribution (Near Constraint)',
-               vlines=[(a_grid[1], f'At Constraint = {a_dist[0]:.1%}', COL1, '--'),
-                       (thr, f'HtM = {htm:.1%}', COL4, '--')])
-    _lorenz_panel(axes[0, 1], aL_pop, aL_share,
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.2))
+    _lorenz_panel(axes[0], aL_pop, aL_share,
                   np.loadtxt('data/lorenz_nw_scf_2019.raw', delimiter=','),
                   'US SCF 2019 (Proxy)', 'Wealth', ref=wid)   # shares: WID / UBS Brazil
-    _bar_panel(axes[1, 0], edges[:-1], y_hist, np.diff(edges),
-               'Income $y$', 'Income Distribution', xlim=10)
-    _lorenz_panel(axes[1, 1], yL_pop, yL_share, pnad_lorenz, 'PNAD', 'Income')
+    _lorenz_panel(axes[1], yL_pop, yL_share, pnad_lorenz, 'PNAD', 'Income')
 
     _save_or_show(fig, savepath)
 
@@ -602,21 +578,29 @@ def plot_irf(irf_dict, variables=irf_vars, title='Monetary Shock (+1.0 p.p)',
                 suptitle=rf'GE IRFs: {title}', xtick=5, savepath=savepath)
 
 
-def plot_irf_decomposition(irf_benef, irf_full, irf_compl=None, variables=irf_vars,
-                           title='Monetary Shock (+1.0 p.p)', T_plot=T_plot, savepath=None,
-                           labels=(CHANNEL['benef'], CHANNEL['full'], CHANNEL['realloc'])):
-    # Aggregate (Pi frozen) vs Full (Pi moving); shade the reallocation gap.
-    # `labels` renames the lower line, the upper line and the shade for other pairs.
+def plot_irf_tr(irf_tr, irf_tax, irf_G, variables=('C', 'Y', 'Y_I', 'I', 'BF', 'pi', 'w', 'B'),
+                title='Transfer Shock', T_plot=T_plot, savepath=None):
+    # Debt-financed transfer: Pi frozen vs Pi moving (Total); dashed: the tax-financed Total;
+    # dash-dot: the G-financed Total. Last panel: the instrument that pays for each.
     x = np.arange(T_plot)
+    ben, full = irf_tr['benef'], irf_tr['full']
     def draw(ax, v):
-        ben, full = irf_benef[v][:T_plot] * 100, irf_full[v][:T_plot] * 100
-        ax.plot(x, ben,  color=COLORS['benef'], lw=2.2, label=labels[0])
-        ax.plot(x, full, color=COLORS['full'],  lw=2.2, label=labels[1])
-        ax.fill_between(x, ben, full, color=COLORS['full'], alpha=0.15, label=labels[2])
-        if irf_compl is not None and v in irf_compl:        # the frictionless means test
-            ax.plot(x, irf_compl[v][:T_plot] * 100, color=COL5, lw=2.0, ls=':',
-                    label=CHANNEL['compl'])
-    _irf_panels(variables, T_plot, draw, suptitle=f'GE IRFs: {title}', savepath=savepath)
+        if v == 'B':
+            for irf, k, col, ls, lab in [(full, 'B', COLORS['full'], '-', 'Debt $B$'),
+                                         (full, 'tau_c', COLORS['full'], ':', r'$\tau_c$ (Debt-Financed)'),
+                                         (irf_tax, 'tau_c', COL5, '--', r'$\tau_c$ (Tax-Financed)'),
+                                         (irf_G, 'G', COL2, '-.', '$G$ (G-Financed)')]:
+                ax.plot(x, irf[k][:T_plot] * 100, color=col, ls=ls, lw=2.2, label=lab)
+            ax.legend(frameon=False)
+            return
+        b, f = ben[v][:T_plot] * 100, full[v][:T_plot] * 100
+        ax.plot(x, b, color=COLORS['benef'], lw=2.2, label='Frozen-$\\Pi$')
+        ax.plot(x, f, color=COLORS['full'],  lw=2.2, label=CHANNEL['full'])
+        ax.plot(x, irf_tax[v][:T_plot] * 100, color=COL5, ls='--', lw=2.2, label='Tax-Financed')
+        ax.plot(x, irf_G[v][:T_plot] * 100, color=COL2, ls='-.', lw=2.2, label='G-Financed')
+    _irf_panels(variables, T_plot, draw, suptitle=f'GE IRFs: {title}',
+                titles={'B': r'Financing: $B$, $\tau_c$, $G$'}, savepath=savepath)
+
 
 
 def plot_irf_financing(irfs, variables=tax_vars, title='Monetary Shock (+1.0 p.p)',
@@ -669,7 +653,7 @@ def _ss_stats(ss):
             '_cal'               : {k: float(ss[k]) for k in cf_keep}}   # what a counterfactual holds
 
 
-def compare_ss(economies, savepath=None, label='tab:ss_nobf'):
+def compare_ss(economies, label='tab:ss_nobf', savepath=None):
     # Two steady states, in order: Delta = second - first.
     names = list(economies)
     stats = {n: _ss_stats(economies[n]) for n in names}
@@ -691,8 +675,8 @@ def compare_ss(economies, savepath=None, label='tab:ss_nobf'):
 
 
 def cumulative_response_table(irf_benef, irf_full, irf_nobf=None, irf_lab=None,
-                              variables=('C', 'Y', 'Y_I'), horizons=(1, 4, 20, 100), shock='i',
-                              savepath=None, label='tab:monetary_cumulative'):
+                              variables=('C', 'Y'), horizons=(1, 4, 20, 100), shock='i',
+                              label='tab:monetary_cumulative', savepath=None, caption=None, note=None):
     # Cumulative Response (sum of dX_t up to horizon, %).
     # Benefit (Pi frozen), Total (Pi moving), Reallocation (Total - Benefit).
     # With `irf_nobf` and `irf_lab`, it adds Labor (Informality Effect).
@@ -721,8 +705,8 @@ def cumulative_response_table(irf_benef, irf_full, irf_nobf=None, irf_lab=None,
     names = [CHANNEL[k] for k in (('benef', 'full', 'realloc') if irf_lab is None else
                                   ('direct', 'benef', 'labor', 'realloc', 'full'))]
     return _tex_table([' & '.join(['Variable', 'Horizon'] + names)], rows,
-                      f'Cumulative Response (\\%), Shock in ${shock}$', label,
-                      'lc' + 'c' * len(names), savepath=savepath)
+                      caption or f'Cumulative Response (\\%), Shock in ${shock}$', label,
+                      'lc' + 'c' * len(names), savepath=savepath, note=note)
 
 
 
